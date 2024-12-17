@@ -37,7 +37,6 @@ export default function LandingPage() {
     //     return () => unsubscribe(); // Cleanup subscription
     // }, [navigate, FIREBASE_AUTH]);
 
-
     return (
         <div className="landingpage">
             <div style={{display: 'flex', flexDirection: 'row'}}>
