@@ -38,7 +38,7 @@ export default function LandingPage() {
     // }, [navigate, FIREBASE_AUTH]);
 
 
-    return (
+    return (  //
         <div className="landingpage">
             <div style={{display: 'flex', flexDirection: 'row'}}>
                 <div className="textgroup">
