@@ -1,0 +1,52 @@
+.header {
+    background-color: #003273;
+    height: 80px;
+    display: flex;
+    font-family: dm-sans;
+}
+
+.selectmenu {
+    min-width: 140px;
+    height: 50px;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 10px;
+    background-color: #0264ab;
+    border-radius: 8px;
+}
+
+.selectmenu:hover{
+    background-color: #0179cf;
+}
+
+.headerbutton {
+    height: 50px;
+    min-width: 110px;
+    margin-top: auto;
+    margin-bottom: 10px;
+    margin-left: 10px;
+    background-color: #003273;
+    border: 0px;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+}
+
+.headerbuttonwithbackground {
+    height: 50px;
+    min-width: 110px;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: 10px;
+    margin-right: 10px;
+    background-color: #003273;
+    border: 0px;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    background-color: #0264ab;
+}
+
+.headerbuttonwithbackground:hover {
+    background-color: #0179cf;
+}
