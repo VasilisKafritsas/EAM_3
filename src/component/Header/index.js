@@ -1,6 +1,6 @@
 import './Header.css';
 import gov_logo from './gov_logo.png';
-import {Select, Box, FormControl, InputLabel, MenuItem, Menu, styled} from '@mui/material';
+import {Select, Box, FormControl, InputLabel, MenuItem} from '@mui/material';
 
 // const useStyles = makeStyles((theme) => {
 //     return {
