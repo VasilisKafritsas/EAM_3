@@ -1,6 +1,7 @@
 import './Header.css';
 import gov_logo from './gov_logo.png';
 import {Select, Box, FormControl, InputLabel, MenuItem} from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 
 // const useStyles = makeStyles((theme) => {
 //     return {
@@ -26,6 +27,12 @@ import {Select, Box, FormControl, InputLabel, MenuItem} from '@mui/material';
 
 export default function Header() {
     // const classes = useStyles();
+
+    const navigate = useNavigate();
+
+    function handleLogin() {
+        navigate('/profile');
+    }
     return (
         <div>
         <div className="header">
@@ -48,8 +55,8 @@ export default function Header() {
                     <MenuItem value={10}>Προφίλ</MenuItem>
                     <MenuItem value={20}>Συχνές Ερωτήσεις</MenuItem>
                     <MenuItem value={30}>Προδιαγραφές</MenuItem>
-                    <MenuItem value={30}>Οδηγίες</MenuItem>
-                    <MenuItem value={30}>Αίτηση</MenuItem>
+                    <MenuItem value={40}>Οδηγίες</MenuItem>
+                    <MenuItem value={50}>Αίτηση</MenuItem>
                     </Select>
              </FormControl>
             </Box>
@@ -68,8 +75,8 @@ export default function Header() {
                     <MenuItem value={10}>Προφίλ</MenuItem>
                     <MenuItem value={20}>Συχνές Ερωτήσεις</MenuItem>
                     <MenuItem value={30}>Προδιαγραφές</MenuItem>
-                    <MenuItem value={30}>Οδηγίες</MenuItem>
-                    <MenuItem value={30}>Αίτηση</MenuItem>
+                    <MenuItem value={40}>Οδηγίες</MenuItem>
+                    <MenuItem value={50}>Αίτηση</MenuItem>
                     </Select>
              </FormControl>
             </Box>
@@ -79,7 +86,7 @@ export default function Header() {
             <button className="headerbutton">
                 Επικοινωνία
             </button>
-            <button className="headerbuttonwithbackground">
+            <button onSubmit={handleLogin} className="headerbuttonwithbackground">
                 Σύνδεση
             </button>
         </div>
