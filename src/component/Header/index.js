@@ -1,6 +1,7 @@
 import './Header.css';
 import gov_logo from './gov_logo.png';
-import {Select, Box, FormControl, InputLabel, MenuItem, Menu, styled} from '@mui/material';
+import {Select, Box, FormControl, InputLabel, MenuItem} from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 
 // const useStyles = makeStyles((theme) => {
 //     return {
@@ -26,6 +27,13 @@ import {Select, Box, FormControl, InputLabel, MenuItem, Menu, styled} from '@mui
 
 export default function Header() {
     // const classes = useStyles();
+
+    const navigate = useNavigate();
+
+    function handleClick() {
+        navigate('/profile');
+    }
+
     return (
         <div>
         <div className="header">
@@ -79,7 +87,7 @@ export default function Header() {
             <button className="headerbutton">
                 Επικοινωνία
             </button>
-            <button className="headerbuttonwithbackground">
+            <button className="headerbuttonwithbackground" onClick={handleClick}>
                 Σύνδεση
             </button>
         </div>
