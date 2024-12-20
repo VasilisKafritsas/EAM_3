@@ -1,11 +1,9 @@
-import './index.css';
+import './Profile.css';
 import React, { useEffect, useState } from 'react';
 import { FIREBASE_AUTH , FIREBASE_DB} from '../../config/firebase';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
 import { useNavigate } from 'react-router-dom';
-
-
 
 export default function Profile() {
     const [email, setEmail] = useState(null);

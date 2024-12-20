@@ -31,7 +31,7 @@ export default function Header() { // this is a test
     const navigate = useNavigate();
 
     function handleClick() {
-        navigate('/profile');
+        navigate('/login');
     }
 
     return (
