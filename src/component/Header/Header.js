@@ -37,7 +37,7 @@ export default function Header() { // this is a test
     return (
         <div>
         <div className="header">
-            <img src={gov_logo} alt="logo" style={{marginLeft: '20px'}}/>
+            <a href='/'><img src={gov_logo} alt="logo" style={{marginLeft: '20px'}}/></a>
             <div style={{color: 'white', marginTop: '25px', marginLeft: '10px', marginRight: 'auto', fontSize: '30px'}}>
                 Υπηρεσία Φροντίδας Βρεφών και Νηπίων
             </div>
@@ -56,8 +56,8 @@ export default function Header() { // this is a test
                     <MenuItem value={10}>Προφίλ</MenuItem>
                     <MenuItem value={20}>Συχνές Ερωτήσεις</MenuItem>
                     <MenuItem value={30}>Προδιαγραφές</MenuItem>
-                    <MenuItem value={30}>Οδηγίες</MenuItem>
-                    <MenuItem value={30}>Αίτηση</MenuItem>
+                    <MenuItem value={40}>Οδηγίες</MenuItem>
+                    <MenuItem value={50}>Αίτηση</MenuItem>
                     </Select>
              </FormControl>
             </Box>
@@ -76,8 +76,8 @@ export default function Header() { // this is a test
                     <MenuItem value={10}>Προφίλ</MenuItem>
                     <MenuItem value={20}>Συχνές Ερωτήσεις</MenuItem>
                     <MenuItem value={30}>Προδιαγραφές</MenuItem>
-                    <MenuItem value={30}>Οδηγίες</MenuItem>
-                    <MenuItem value={30}>Αίτηση</MenuItem>
+                    <MenuItem value={40}>Οδηγίες</MenuItem>
+                    <MenuItem value={50}>Αίτηση</MenuItem>
                     </Select>
              </FormControl>
             </Box>

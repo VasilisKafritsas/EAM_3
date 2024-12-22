@@ -3,6 +3,8 @@ import React, { useEffect, useState } from 'react';
 import { onAuthStateChanged, signInWithEmailAndPassword } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom'; // React Router for navigation
 import { FIREBASE_AUTH } from '../../config/firebase';
+import Header from '../Header/Header';
+import { TextField } from '@mui/material';
 
 export default function Login() {
     const [email, setEmail] = useState('');
@@ -41,35 +43,38 @@ export default function Login() {
 
 
     return (
-        <div className="login">
-            <form onSubmit={handleLogin} className="login-container">
-                <h2>Login</h2>
-                {error && <p className="error-message">{error}</p>} {/* Display error message */}
-                <div className="login-row">
-                    <label>Email:</label>
-                    &nbsp;&nbsp;&nbsp;
-                    <input
-                        type="email"
+        <div>
+            <Header/>
+            <div className="login">
+                <form onSubmit={handleLogin} className="login-container">
+                    <h2>Εισάγετε τους κωδικούς Taxisnet</h2>
+                    {error && <p className="error-message">{error}</p>} {/* Display error message */}
+                    {/* <a href="/register">Create new user</a> */}
+                    <div style={{display: 'flex', flexDirection: 'column'}}>
+                        <TextField id="outlined-basic"
+                        label="Χρήστης"
+                        variant="outlined"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                    />
-                </div>
-                <div className="login-row">
-                    <label>Password:</label>
-                    &nbsp;&nbsp;&nbsp;
-                    <input
-                        type="password"
+                        color='black'
+                        sx={{ '& > :not(style)': { width: 'fit-content', marginTop: '10px' } }}
+                        />
+                        <TextField id="outlined-basic"
+                        label="Κωδικός"
+                        variant="outlined"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
-                    />
-                </div>
-                <button type="submit" disabled={loading}>
-                    {loading ? 'Logging in...' : 'Login'}
-                </button>
-                <a href="/register">Create new user</a>
-            </form>
+                        color='black'
+                        sx={{ '& > :not(style)': { width: 'fit-content', marginTop: '20px' } }}
+                        />
+                        <button type="submit" disabled={loading} className='buttonLogin'>
+                            {loading ? 'Σύνδεση...' : 'Σύνδεση'}
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     );
 }
