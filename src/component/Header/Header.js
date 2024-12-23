@@ -39,6 +39,12 @@ export default function Header() { // this is a test
     function handleClickProfileProfessional() {
         navigate('/profile_professional');
     }
+    function handleClickGuardianSpecifications() {
+        navigate('/guardian_specifications');
+    }
+    function handleClickProfessionalSpecifications() {
+        navigate('/professional_specifications');
+    }
     function handleClickFAQGuardian() {
         navigate('/faq_guardian');
     }
@@ -56,9 +62,7 @@ export default function Header() { // this is a test
         <div>
         <div className="header">
             <a href='/'><img src={gov_logo} alt="logo" style={{marginLeft: '20px', maxHeight: '80px'}}/></a>
-            <div style={{color: 'white', marginTop: '25px', marginLeft: '10px', marginRight: 'auto', fontSize: '30px'}}>
-                Υπηρεσία Φροντίδας Βρεφών και Νηπίων
-            </div>
+            <a href='/' style={{color: 'white', marginTop: '25px', marginLeft: '10px', marginRight: 'auto', fontSize: '30px', textDecoration: 'none'}}>Υπηρεσία Φροντίδας Βρεφών και Νηπίων</a>
             <Box className="selectmenu">
                 <FormControl fullWidth>
                     <InputLabel id="dropdown" style={{color: 'white'}}>Κηδεμόνες</InputLabel>
@@ -73,7 +77,7 @@ export default function Header() { // this is a test
                     >
                     <MenuItem value={1} onClick={handleClickProfileGuardian}>Προφίλ</MenuItem>
                     <MenuItem value={2} onClick={handleClickFAQGuardian}>Συχνές Ερωτήσεις</MenuItem>
-                    <MenuItem value={3}>Προδιαγραφές</MenuItem>
+                    <MenuItem value={3} onClick={handleClickGuardianSpecifications}>Προδιαγραφές</MenuItem>
                     <MenuItem value={4}>Οδηγίες</MenuItem>
                     <MenuItem value={5}>Αίτηση</MenuItem>
                     </Select>
@@ -93,7 +97,7 @@ export default function Header() { // this is a test
                     >
                     <MenuItem value={1} onClick={handleClickProfileProfessional}>Προφίλ</MenuItem>
                     <MenuItem value={2} onClick={handleClickFAQProfessional}>Συχνές Ερωτήσεις</MenuItem>
-                    <MenuItem value={3}>Προδιαγραφές</MenuItem>
+                    <MenuItem value={3} onClick={handleClickProfessionalSpecifications}>Προδιαγραφές</MenuItem>
                     <MenuItem value={4}>Οδηγίες</MenuItem>
                     <MenuItem value={5}>Αίτηση</MenuItem>
                     </Select>

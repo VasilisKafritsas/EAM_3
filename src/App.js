@@ -10,6 +10,8 @@ import FAQGuardian from './component/FAQ_Guardian/FAQ_Guardian';
 import FAQProfessional from './component/FAQ_Proffessional/FAQ_Professional';
 import Contact from './component/Contact/Contact';
 import Announcements from './component/Announcements/Announcements';
+import GuardianSpecifications from './component/GuardianSpecifications/GuardianSpecifications';
+import ProfessionalSpecifications from './component/ProfessionalSpecifications/ProfessionalSpecifications';
 
 function App() {
   
@@ -26,6 +28,8 @@ function App() {
           <Route path="faq_professional" element={<FAQProfessional/>} />
           <Route path="contact" element={<Contact/>} />
           <Route path="announcements" element={<Announcements/>} />
+          <Route path="guardian_specifications" element={<GuardianSpecifications/>} />
+          <Route path="professional_specifications" element={<ProfessionalSpecifications/>} />
         </Routes>
       </BrowserRouter>
     </div>

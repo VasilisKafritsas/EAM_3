@@ -15,7 +15,7 @@ export default function Contact () {
                             <div>Τηλέφωνο: 2103258080 - 2103258090</div>
                             <div>Email: <a href="https://mail.google.com/mail/u/0/#inbox?compose=CllgCKHRLckKQlQnbJjPCvzPmlxJkXqlbGJljKdHZJvHCtZPSVjVBPtnknKDzRlhpJlsgHzlCnq">ntantades@yeka.gr</a></div>
                         </div>
-                    <div style={{marginTop: '10px'}}><BackButton/></div>
+                    <BackButton/>
                 </div>
             </div>
         </div>
