@@ -1,8 +1,9 @@
 .login{
     display: flex;
     justify-content: center;
-    align-items: center;
     background-color: rgb(255, 255, 255);
+    margin-left: auto;
+    margin-right: auto;
 }
 .login h2{
     margin: 0px;
@@ -26,6 +27,7 @@
 }
 .buttonLogin{
     background-color: #003273;
+    width: 200px;
     border: none;
     padding: 8px;
     left: 13px;
@@ -34,7 +36,24 @@
     color: white;
     border-radius: 8px;
     box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
-    width: 'auto'
+    width: 'auto';
+    font-size: 18px;
+    cursor: pointer;
+}
+.buttonCancel{
+    background-color: #b80000;
+    width: 200px;
+    border: none;
+    padding: 8px;
+    left: 13px;
+    margin-top: 20px;
+    height: 50px;
+    color: white;
+    border-radius: 8px;
+    box-shadow: rgba(0, 0, 0, 0.15) 1.95px 1.95px 2.6px;
+    width: 'auto';
+    font-size: 18px;
+    cursor: pointer;
 }
 .login-row input{
     color: rgb(30, 30, 30);

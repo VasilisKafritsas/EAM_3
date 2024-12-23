@@ -3,8 +3,13 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Register from './component/Register/Register';
 import Login from './component/Login/Login';
-import Profile from './component/Profile/Profile';
+import ProfileGuardian from './component/ProfileGuardian/ProfileGuardian';
+import ProfileProfessional from './component/ProfileProfessional/ProfileProfessional';
 import LandingPage from './component/LandingPage/LandingPage';
+import FAQGuardian from './component/FAQ_Guardian/FAQ_Guardian';
+import FAQProfessional from './component/FAQ_Proffessional/FAQ_Professional';
+import Contact from './component/Contact/Contact';
+import Announcements from './component/Announcements/Announcements';
 
 function App() {
   
@@ -12,10 +17,15 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="profile" element={<Profile/>} />
           <Route path="/" element={<LandingPage />} />
+          <Route path="profile_guardian" element={<ProfileGuardian/>} />
+          <Route path="profile_professional" element={<ProfileProfessional/>} />
           <Route path="register" element={<Register/>} />
-          <Route path="Login" element={<Login/>} />
+          <Route path="login" element={<Login/>} />
+          <Route path="faq_guardian" element={<FAQGuardian/>} />
+          <Route path="faq_professional" element={<FAQProfessional/>} />
+          <Route path="contact" element={<Contact/>} />
+          <Route path="announcements" element={<Announcements/>} />
         </Routes>
       </BrowserRouter>
     </div>

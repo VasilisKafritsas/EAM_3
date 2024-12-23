@@ -46,6 +46,7 @@
     margin-top: 70px;
     font-size: 27px;
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
 }
 
 .button:hover {
@@ -55,7 +56,7 @@
 .line {
     background-color: #003273;
     height: 5px;
-    width: 85%;
+    width: 85vw;
     align-self: center;
     margin-top: 70px;
     margin-bottom: 30px;
@@ -63,7 +64,7 @@
 
 .Box {
     width: auto;
-    height: auto;
+    height: fit-content;
     border: 1px solid black;
     border-radius: 8px;
     text-align: left;
