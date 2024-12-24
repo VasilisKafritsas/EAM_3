@@ -60,6 +60,9 @@ export default function Header() { // this is a test
     function handleClickAnnouncements() {
         navigate('/announcements');
     }
+    function handleClickGuardianInstructions() {
+        navigate('/guardian_instructions');
+    }
 
     return (
         <div>
@@ -81,7 +84,7 @@ export default function Header() { // this is a test
                     <MenuItem value={1} onClick={handleClickProfileGuardian}>Προφίλ</MenuItem>
                     <MenuItem value={2} onClick={handleClickFAQGuardian}>Συχνές Ερωτήσεις</MenuItem>
                     <MenuItem value={3} onClick={handleClickGuardianSpecifications}>Προδιαγραφές</MenuItem>
-                    <MenuItem value={4}>Οδηγίες</MenuItem>
+                    <MenuItem value={4} onClick={handleClickGuardianInstructions}>Οδηγίες</MenuItem>
                     <MenuItem value={5}>Αίτηση</MenuItem>
                     </Select>
              </FormControl>
