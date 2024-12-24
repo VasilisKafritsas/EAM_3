@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './index.css'
+import './Register.css'
 import { FIREBASE_AUTH } from '../../config/firebase';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 
