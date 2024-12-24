@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom'; // React Router for navigation
 import { FIREBASE_AUTH } from '../../config/firebase';
 import Header from '../Header/Header';
 import { TextField } from '@mui/material';
-import Box from '../../Box';
+import Box from '../../BlueBox';
 
 export default function Login() {
     const [email, setEmail] = useState('');

@@ -1,5 +1,5 @@
 import Header from "../Header/Header"
-import Box from "../../Box";
+import Box from "../../BlueBox";
 import BackButton from "../../BackButton";
 
 export default function ProfessionalSpecifications() {
