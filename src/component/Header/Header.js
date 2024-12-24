@@ -45,6 +45,9 @@ export default function Header() { // this is a test
     function handleClickProfessionalSpecifications() {
         navigate('/professional_specifications');
     }
+    function handleClickProfessionalInstructions() {
+        navigate('/professional_instructions');
+    }
     function handleClickFAQGuardian() {
         navigate('/faq_guardian');
     }
@@ -98,7 +101,7 @@ export default function Header() { // this is a test
                     <MenuItem value={1} onClick={handleClickProfileProfessional}>Προφίλ</MenuItem>
                     <MenuItem value={2} onClick={handleClickFAQProfessional}>Συχνές Ερωτήσεις</MenuItem>
                     <MenuItem value={3} onClick={handleClickProfessionalSpecifications}>Προδιαγραφές</MenuItem>
-                    <MenuItem value={4}>Οδηγίες</MenuItem>
+                    <MenuItem value={4} onClick={handleClickProfessionalInstructions}>Οδηγίες</MenuItem>
                     <MenuItem value={5}>Αίτηση</MenuItem>
                     </Select>
              </FormControl>
