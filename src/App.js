@@ -13,6 +13,8 @@ import Announcements from './component/Announcements/Announcements';
 import GuardianSpecifications from './component/GuardianSpecifications/GuardianSpecifications';
 import ProfessionalSpecifications from './component/ProfessionalSpecifications/ProfessionalSpecifications';
 import GuardianInstructions from './component/GuardianInstructions/GuardianInstructions';
+import ProfessionalInstructions from './component/ProfessionalInstructions/ProfessionalInstructions';
+import SearchProfessional from './component/SearchProfessional/SearchProfessional';
 
 function App() {
   
@@ -32,6 +34,8 @@ function App() {
           <Route path="guardian_specifications" element={<GuardianSpecifications/>} />
           <Route path="professional_specifications" element={<ProfessionalSpecifications/>} />
           <Route path="guardian_instructions" element={<GuardianInstructions/>} />
+          <Route path="professional_instructions" element={<ProfessionalInstructions/>} />
+          <Route path="search_professional" element={<SearchProfessional/>} />
         </Routes>
       </BrowserRouter>
     </div>
