@@ -15,6 +15,8 @@ import ProfessionalSpecifications from './component/ProfessionalSpecifications/P
 import GuardianInstructions from './component/GuardianInstructions/GuardianInstructions';
 import ProfessionalInstructions from './component/ProfessionalInstructions/ProfessionalInstructions';
 import SearchProfessional from './component/SearchProfessional/SearchProfessional';
+import SearchProfessionalPreview from './component/SearchProfessionalPreview/SearchProfessionalPreview';
+import SearchResults from './component/SearchResults/SearchResults';
 
 function App() {
   
@@ -36,6 +38,8 @@ function App() {
           <Route path="guardian_instructions" element={<GuardianInstructions/>} />
           <Route path="professional_instructions" element={<ProfessionalInstructions/>} />
           <Route path="search_professional" element={<SearchProfessional/>} />
+          <Route path="search_professional_preview" element={<SearchProfessionalPreview/>} />
+          <Route path="search_results" element={<SearchResults/>} />
         </Routes>
       </BrowserRouter>
     </div>
