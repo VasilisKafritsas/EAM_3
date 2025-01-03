@@ -37,7 +37,7 @@ export default function SearchProfessional() {
                 <div style={{textAlign: 'left', marginLeft: '40px', marginTop: '24px'}}>
                     <div style={{fontSize: '24px', fontWeight: 'bold'}}>Αναζήτηση Επαγγελματία</div>
 
-                    <Box sx={{ minWidth: 100 }} style={{marginTop: '20px'}}>
+                    <Box sx={{ maxWidth: 300 }} style={{marginTop: '20px'}}>
                         <FormLabel component="legend" style={{fontSize: '18px', color: 'black'}}>Δήμος Απασχόλησης</FormLabel>
                         <FormControl fullWidth>
                             <InputLabel id="demo-simple-select-label" style={{color: 'black'}}>Επιλέξτε δήμο απασχόλησης</InputLabel>
@@ -59,7 +59,7 @@ export default function SearchProfessional() {
                         <FormLabel id="demo-radio-buttons-group-label" style={{fontSize: '18px', color: 'black'}}>Χρόνος Απασχόλησης</FormLabel>
                         <RadioGroup
                             aria-labelledby="demo-radio-buttons-group-label"
-                            defaultValue="female"
+                            defaultValue="fulltime"
                             name="radio-buttons-group"
                         >
                             <FormControlLabel value="fulltime" control={<Radio />} label="Πλήρης" />
@@ -120,17 +120,17 @@ export default function SearchProfessional() {
                     id="outlined-textarea"
                     placeholder="π.χ.  8π.μ. - 4μ.μ."
                     multiline
-                    style={{marginTop: '5px'}}
+                    style={{marginTop: '5px', width: '300px'}}
                     />  <br/>
 
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Ημερομηνία Έναρξης</FormLabel>
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                         <DemoContainer components={['DatePicker']}>
-                            <DatePicker />
+                                <DatePicker format="DD/MM/YYYY"/>
                         </DemoContainer>
                     </LocalizationProvider>
 
-                    <Box sx={{ minWidth: 100 }} style={{marginTop: '20px'}}>
+                    <Box sx={{ maxWidth: 300 }} style={{marginTop: '20px'}}>
                         <FormLabel component="legend" style={{fontSize: '18px', color: 'black'}}>Διάστημα Απασχόλησης</FormLabel>
                         <FormControl fullWidth>
                             <InputLabel id="demo-simple-select-label" style={{color: 'black'}}>Επιλέξτε διάστημα απασχόλησης</InputLabel>
@@ -158,7 +158,7 @@ export default function SearchProfessional() {
                         </FormControl>
                     </Box>
 
-                    <Box sx={{ minWidth: 100 }} style={{marginTop: '20px'}}>
+                    <Box sx={{ maxWidth: 300 }} style={{marginTop: '20px'}}>
                         <FormLabel component="legend" style={{fontSize: '18px', color: 'black'}}>Ηλικία Παιδιού</FormLabel>
                         <FormControl fullWidth>
                             <InputLabel id="demo-simple-select-label" style={{color: 'black'}}>Επιλέξτε ηλικία παιδιού</InputLabel>
@@ -206,12 +206,12 @@ export default function SearchProfessional() {
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Ηλικία Νταντάς</FormLabel>
                     <TextField
                     id="outlined-textarea"
-                    placeholder="π.χ.  8π.μ. - 4μ.μ."
+                    placeholder="π.χ.  22"
                     multiline
-                    style={{marginTop: '5px'}}
+                    style={{marginTop: '5px', width: '300px'}}
                     />
 
-                    <Box sx={{ minWidth: 100 }} style={{marginTop: '20px'}}>
+                    <Box sx={{ maxWidth: 300 }} style={{marginTop: '20px'}}>
                         <FormLabel component="legend" style={{fontSize: '18px', color: 'black'}}>Επίπεδο Σπουδών</FormLabel>
                         <FormControl fullWidth>
                             <InputLabel id="demo-simple-select-label" style={{color: 'black'}}>Επιλέξτε επίπεδο σπουδών</InputLabel>
@@ -229,7 +229,7 @@ export default function SearchProfessional() {
                         </FormControl>
                     </Box>
 
-                    <Box sx={{ minWidth: 100 }} style={{marginTop: '20px'}}>
+                    <Box sx={{ maxWidth: 300 }} style={{marginTop: '20px'}}>
                         <FormLabel component="legend" style={{fontSize: '18px', color: 'black'}}>Επίπεδο εμπειρίας</FormLabel>
                         <FormControl fullWidth>
                             <InputLabel id="demo-simple-select-label" style={{color: 'black'}}>Επιλέξτε επίπεδο εμπειρίας</InputLabel>
@@ -251,7 +251,7 @@ export default function SearchProfessional() {
                         <FormLabel id="demo-radio-buttons-group-label" style={{fontSize: '18px', color: 'black'}}>Φύλο Επαγγελματία</FormLabel>
                         <RadioGroup
                             aria-labelledby="demo-radio-buttons-group-label"
-                            defaultValue="female"
+                            defaultValue="male"
                             name="radio-buttons-group"
                         >
                             <FormControlLabel value="male" control={<Radio />} label="Άνδρας" />
@@ -270,7 +270,8 @@ export default function SearchProfessional() {
                             fontSize: '20px',
                             boxShadow: '2px 2px 5px rgba(0, 0, 0, 0.5)',
                             cursor: 'pointer',
-                            marginTop: '20px'}}
+                            marginTop: '20px',
+                            marginBottom: '30px',}}
                         onClick={handleClickBack}
                     >
                         Πίσω

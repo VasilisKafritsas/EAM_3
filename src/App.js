@@ -17,6 +17,7 @@ import ProfessionalInstructions from './component/ProfessionalInstructions/Profe
 import SearchProfessional from './component/SearchProfessional/SearchProfessional';
 import SearchProfessionalPreview from './component/SearchProfessionalPreview/SearchProfessionalPreview';
 import SearchResults from './component/SearchResults/SearchResults';
+import BasicInfoProfessional from './component/BasicInfoProfessional/BasicInfoProfessional';
 
 function App() {
   
@@ -40,6 +41,7 @@ function App() {
           <Route path="search_professional" element={<SearchProfessional/>} />
           <Route path="search_professional_preview" element={<SearchProfessionalPreview/>} />
           <Route path="search_results" element={<SearchResults/>} />
+          <Route path="basic_info_professional" element={<BasicInfoProfessional/>} />
         </Routes>
       </BrowserRouter>
     </div>

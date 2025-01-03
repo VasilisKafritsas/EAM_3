@@ -3,12 +3,19 @@ import BlueBox from "../../BlueBox";
 import BackButton from "../../BackButton";
 import React from "react";
 import { Button, Collapse, Box} from "@mui/material";
+import { useNavigate } from 'react-router-dom';
 
 export default function ProfessionalSpecifications() {
     const [checked1, setChecked] = React.useState(false);
 
+    const navigate = useNavigate();
+
     const handleClick = () => {
         setChecked((prev) => !prev);
+    };
+
+    const handleClick2 = () => {
+        navigate('/basic_info_professional');
     };
 
     return (
@@ -55,7 +62,7 @@ export default function ProfessionalSpecifications() {
                     </Box>
                     <a href="https://ntantades.gov.gr/pdf/%CE%9D%CF%84%CE%B1%CE%BD%CF%84%CE%AC%CE%B4%CE%B5%CF%82%20%CF%84%CE%B7%CF%82%20%CE%93%CE%B5%CE%B9%CF%84%CE%BF%CE%BD%CE%B9%CE%AC%CF%82%20-%203%CE%B7%20%CE%A4%CF%81%CE%BF%CF%80%CE%BF%CF%80%CE%BF%CE%AF%CE%B7%CF%83%CE%B7%20%CE%A0%CF%81%CF%8C%CF%83%CE%BA%CE%BB%CE%B7%CF%83%CE%B7%CF%82%20%CF%80%CF%81%CE%BF%CF%82%20%CE%A5%CF%80%CE%BF%CF%88%CE%AE%CF%86%CE%B9%CE%BF%CF%85%CF%82-%CE%B5%CF%82%20%CE%95%CF%80%CE%B9%CE%BC%CE%B5%CE%BB%CE%B7%CF%84%CE%AD%CF%82-%CF%84%CF%81%CE%B9%CE%B5%CF%82%20-%20%CE%9F%CE%BA%CF%84%CF%8E%CE%B2%CF%81%CE%B9%CE%BF%CF%82%202024.pdf" style={{fontWeight: 'bold'}}> Πρόσκληση Επαγγελματιών </a> <br/>
                     <BackButton/>
-                    <button className="SearchProfessionalButton">
+                    <button className="SearchProfessionalButton" onClick={handleClick2}>
                         Αίτηση
                     </button>
                 </div>

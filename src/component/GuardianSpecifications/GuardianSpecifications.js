@@ -128,7 +128,7 @@ export default function GuardianSpecifications() {
                     <a href="https://ntantades.gov.gr/pdf/%CE%9D%CF%84%CE%B1%CE%BD%CF%84%CE%AC%CE%B4%CE%B5%CF%82%20%CF%84%CE%B7%CF%82%20%CE%93%CE%B5%CE%B9%CF%84%CE%BF%CE%BD%CE%B9%CE%AC%CF%82%20-%20%CE%A4%CF%81%CE%BF%CF%80%CE%BF%CF%80%CE%BF%CE%AF%CE%B7%CF%83%CE%B7%20%CE%A0%CF%81%CF%8C%CF%83%CE%BA%CE%BB%CE%B7%CF%83%CE%B7%CF%82%20%CF%80%CF%81%CE%BF%CF%82%20%CE%A9%CF%86%CE%B5%CE%BB%CE%BF%CF%8D%CE%BC%CE%B5%CE%BD%CE%BF%CF%85%CF%82-%CE%B5%CF%82%20-%20%CE%9F%CE%BA%CF%84%CF%8E%CE%B2%CF%81%CE%B9%CE%BF%CF%82%202024.pdf" style={{fontWeight: 'bold'}}> Πρόσκληση Κηδεμόνων </a><br/>
                     <BackButton/>
                     <button className="SearchProfessionalButton" onClick={handleClick3}>
-                        Αναζήτηση
+                        Αναζήτηση Επαγγελματία
                     </button>
                 </div>
             </div>
