@@ -6,7 +6,7 @@ export default function SearchProfessionalPreview() {
     const navigate = useNavigate();
         
     function handleClickBack() {
-        navigate('/guardian_specifications');
+        navigate('/search_professional');
     }
 
     return (

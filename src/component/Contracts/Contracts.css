@@ -1,0 +1,12 @@
+.contract {
+    background-color: white;
+    height: 100px;
+    width: 92vw;
+    cursor: pointer;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.contract:hover {
+    background-color: #d5ecff;
+}

@@ -23,6 +23,14 @@ export default function ProfileGuardian() {
     function handleClickBack() {
         navigate('/');
     }
+
+    function handleClickContracts() {
+        navigate('/contracts');
+    }
+
+    function handleClickPayments() {
+        navigate('/payments');
+    }
     // const [email, setEmail] = useState(null);
     // const [userId, setUserId] = useState(null); // Store the user ID
     // const [loading, setLoading] = useState(true);
@@ -178,13 +186,13 @@ export default function ProfileGuardian() {
                     </button>
                     <button
                             className="profilebutton"
-                            onClick={''}
+                            onClick={handleClickPayments}
                         >
                             Πληρωμές
                     </button>
                     <button
                             className="profilebutton"
-                            onClick={''}
+                            onClick={handleClickContracts}
                         >
                             Συμφωνητικά
                     </button>
