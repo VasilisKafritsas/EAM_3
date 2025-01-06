@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom'; // React Router for navigation
 import { FIREBASE_AUTH } from '../../config/firebase';
 import Header from '../Header/Header';
 import { TextField } from '@mui/material';
+import Box from '../../BlueBox';
 
 export default function Login() {
     const [email, setEmail] = useState('');
@@ -13,6 +14,10 @@ export default function Login() {
     const [error, setError] = useState('');
 
     const navigate = useNavigate();
+
+    function handleClickCancel() {
+        navigate('/');
+    }
 
     // Handles the login functionality of the user
     async function handleLogin(e) {
@@ -45,12 +50,13 @@ export default function Login() {
     return (
         <div>
             <Header/>
-            <div className="login">
-                <form onSubmit={handleLogin} className="login-container">
-                    <h2>Εισάγετε τους κωδικούς Taxisnet</h2>
-                    {error && <p className="error-message">{error}</p>} {/* Display error message */}
-                    {/* <a href="/register">Create new user</a> */}
-                    <div style={{display: 'flex', flexDirection: 'column'}}>
+            <div style={{display: 'flex', flexDirection: 'row'}}>
+                <Box/>
+                <div className="login">
+                    <form onSubmit={handleLogin} className="login-container">
+                        <h2>Εισάγετε τους κωδικούς Taxisnet</h2>
+                        {error && <p className="error-message">{error}</p>} {/* Display error message */}
+                        {/* <a href="/register">Create new user</a> */}
                         <TextField id="outlined-basic"
                         label="Χρήστης"
                         variant="outlined"
@@ -69,11 +75,16 @@ export default function Login() {
                         color='black'
                         sx={{ '& > :not(style)': { width: 'fit-content', marginTop: '20px' } }}
                         />
-                        <button type="submit" disabled={loading} className='buttonLogin'>
-                            {loading ? 'Σύνδεση...' : 'Σύνδεση'}
-                        </button>
-                    </div>
-                </form>
+                        <div style={{display: 'flex', flexDirection: 'row', gap: '30px'}}>
+                            <button className='buttonCancel' onClick={handleClickCancel}>
+                                {'Ακύρωση'}
+                            </button>
+                            <button type="submit" disabled={loading} className='buttonLogin'>
+                                {loading ? 'Σύνδεση...' : 'Σύνδεση'}
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     );

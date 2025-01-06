@@ -1,11 +1,12 @@
-import './Profile.css';
+import './ProfileProfessional.css';
 import React, { useEffect, useState } from 'react';
 import { FIREBASE_AUTH , FIREBASE_DB} from '../../config/firebase';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
 import { useNavigate } from 'react-router-dom';
+import Header from '../Header/Header';
 
-export default function Profile() {
+export default function ProfileProfessional() {
     const [email, setEmail] = useState(null);
     const [userId, setUserId] = useState(null); // Store the user ID
     const [loading, setLoading] = useState(true);
@@ -93,6 +94,7 @@ export default function Profile() {
 
     return (
         <div className='courses'>
+            <Header/>
             <h1>Welcome</h1>
             {email ? <p>Your email: {email}</p> : <p>No user logged in</p>}
             <button onClick={handleLogout}>Logout</button>

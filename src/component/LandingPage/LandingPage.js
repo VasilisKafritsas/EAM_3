@@ -5,8 +5,17 @@ import Header from '../Header/Header';
 import CallIcon from '@mui/icons-material/Call';
 import KeyboardDoubleArrowDownIcon from '@mui/icons-material/KeyboardDoubleArrowDown';
 import footer_text from './footer_text.png'
+import { useNavigate } from 'react-router-dom';
 
 export default function LandingPage() {
+    const navigate = useNavigate();
+
+    function handleClickGuardianSpecifications() {
+        navigate('/guardian_specifications');
+    }
+    function handleClickProfessionalSpecifications() {
+        navigate('/professional_specifications');
+    }
     return (
         <div>
             <Header/>
@@ -16,10 +25,10 @@ export default function LandingPage() {
                         <div className="bigtext"> Δράση "Νταντάδες της γειτονιάς" </div>
                         <div className="smalltext"> Υπηρεσία κατ' οίκον φροντίδας βρεφών και νηπίων από 2 <br></br> μηνών έως 2,5 ετών </div>
                         <div style={{display: 'flex', flexDirection: 'row', marginLeft: '100px'}}>
-                            <button className="button">
+                            <button className="button" onClick={handleClickGuardianSpecifications}>
                                 Βρες Νταντά
                             </button>
-                            <button className="button" style={{marginLeft: '40px'}}>
+                            <button className="button" onClick={handleClickProfessionalSpecifications} style={{marginLeft: '40px'}}>
                                 Γίνε Νταντά
                             </button>
                         </div>

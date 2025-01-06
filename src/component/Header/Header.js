@@ -30,17 +30,45 @@ export default function Header() { // this is a test
 
     const navigate = useNavigate();
 
-    function handleClick() {
+    function handleClickLogin() {
         navigate('/login');
+    }
+    function handleClickProfileGuardian() {
+        navigate('/profile_guardian');
+    }
+    function handleClickProfileProfessional() {
+        navigate('/profile_professional');
+    }
+    function handleClickGuardianSpecifications() {
+        navigate('/guardian_specifications');
+    }
+    function handleClickProfessionalSpecifications() {
+        navigate('/professional_specifications');
+    }
+    function handleClickFAQGuardian() {
+        navigate('/faq_guardian');
+    }
+    function handleClickFAQProfessional() {
+        navigate('/faq_professional');
+    }
+    function handleClickContact() {
+        navigate('/contact');
+    }
+    function handleClickAnnouncements() {
+        navigate('/announcements');
+    }
+    function handleClickGuardianInstructions() {
+        navigate('/guardian_instructions');
+    }
+    function handleClickProfessionalInstructions() {
+        navigate('/professional_instructions');
     }
 
     return (
         <div>
         <div className="header">
-            <a href='/'><img src={gov_logo} alt="logo" style={{marginLeft: '20px'}}/></a>
-            <div style={{color: 'white', marginTop: '25px', marginLeft: '10px', marginRight: 'auto', fontSize: '30px'}}>
-                Υπηρεσία Φροντίδας Βρεφών και Νηπίων
-            </div>
+            <a href='/'><img src={gov_logo} alt="logo" style={{marginLeft: '20px', maxHeight: '80px'}}/></a>
+            <a href='/' style={{color: 'white', marginTop: '25px', marginLeft: '10px', marginRight: 'auto', fontSize: '30px', textDecoration: 'none'}}>Υπηρεσία Φροντίδας Βρεφών και Νηπίων</a>
             <Box className="selectmenu">
                 <FormControl fullWidth>
                     <InputLabel id="dropdown" style={{color: 'white'}}>Κηδεμόνες</InputLabel>
@@ -53,11 +81,11 @@ export default function Header() { // this is a test
                             color: "white", // Change arrow color
                      },}}
                     >
-                    <MenuItem value={10}>Προφίλ</MenuItem>
-                    <MenuItem value={20}>Συχνές Ερωτήσεις</MenuItem>
-                    <MenuItem value={30}>Προδιαγραφές</MenuItem>
-                    <MenuItem value={40}>Οδηγίες</MenuItem>
-                    <MenuItem value={50}>Αίτηση</MenuItem>
+                    <MenuItem value={1} onClick={handleClickProfileGuardian}>Προφίλ</MenuItem>
+                    <MenuItem value={2} onClick={handleClickFAQGuardian}>Συχνές Ερωτήσεις</MenuItem>
+                    <MenuItem value={3} onClick={handleClickGuardianSpecifications}>Προδιαγραφές</MenuItem>
+                    <MenuItem value={4} onClick={handleClickGuardianInstructions}>Οδηγίες</MenuItem>
+                    <MenuItem value={5}>Αίτηση</MenuItem>
                     </Select>
              </FormControl>
             </Box>
@@ -73,21 +101,21 @@ export default function Header() { // this is a test
                             color: "white", // Change arrow color
                      },}}
                     >
-                    <MenuItem value={10}>Προφίλ</MenuItem>
-                    <MenuItem value={20}>Συχνές Ερωτήσεις</MenuItem>
-                    <MenuItem value={30}>Προδιαγραφές</MenuItem>
-                    <MenuItem value={40}>Οδηγίες</MenuItem>
-                    <MenuItem value={50}>Αίτηση</MenuItem>
+                    <MenuItem value={1} onClick={handleClickProfileProfessional}>Προφίλ</MenuItem>
+                    <MenuItem value={2} onClick={handleClickFAQProfessional}>Συχνές Ερωτήσεις</MenuItem>
+                    <MenuItem value={3} onClick={handleClickProfessionalSpecifications}>Προδιαγραφές</MenuItem>
+                    <MenuItem value={4} onClick={handleClickProfessionalInstructions}>Οδηγίες</MenuItem>
+                    <MenuItem value={5}>Αίτηση</MenuItem>
                     </Select>
              </FormControl>
             </Box>
-            <button className="headerbutton">
+            <button className="headerbutton" onClick={handleClickAnnouncements}>
                 Ανακοινώσεις
             </button>
-            <button className="headerbutton">
+            <button className="headerbutton" onClick={handleClickContact}>
                 Επικοινωνία
             </button>
-            <button className="headerbuttonwithbackground" onClick={handleClick}>
+            <button className="headerbuttonwithbackground" onClick={handleClickLogin}>
                 Σύνδεση
             </button>
         </div>
