@@ -222,9 +222,11 @@ export default function SearchProfessional() {
                                 label=""
                                 onChange={handleChange}
                             >
-                                <MenuItem value={1}>1 μήνα</MenuItem>
-                                <MenuItem value={2}>2 μήνες</MenuItem>
-                                <MenuItem value={3}>3 μήνες</MenuItem>
+                                <MenuItem value={1}>Δευτεροβάθμια Επαγγελματική Εκπαίδευση</MenuItem>
+                                <MenuItem value={2}>Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
+                                <MenuItem value={3}>Ανώτατη Εκπαίδευση</MenuItem>
+                                <MenuItem value={4}>Μεταδευτεροβάθμια Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
+                                <MenuItem value={3}>Διαδικτυακή Εκπαίδευση</MenuItem>
                             </Select>
                         </FormControl>
                     </Box>

@@ -18,6 +18,7 @@ import SearchProfessional from './component/SearchProfessional/SearchProfessiona
 import SearchProfessionalPreview from './component/SearchProfessionalPreview/SearchProfessionalPreview';
 import SearchResults from './component/SearchResults/SearchResults';
 import BasicInfoProfessional from './component/BasicInfoProfessional/BasicInfoProfessional';
+import OtherInfoProfessional from './component/OtherInfoProfessional/OtherInfoProfessional';
 import Contracts from './component/Contracts/Contracts';
 import ContractSignatures from './component/ContractSignatures/ContractSignatures';
 import Payments from './component/Payments/Payments';
@@ -45,6 +46,7 @@ function App() {
           <Route path="search_professional_preview" element={<SearchProfessionalPreview/>} />
           <Route path="search_results" element={<SearchResults/>} />
           <Route path="basic_info_professional" element={<BasicInfoProfessional/>} />
+          <Route path="other_info_professional" element={<OtherInfoProfessional/>}/>
           <Route path="contracts" element={<Contracts/>} />
           <Route path="contract_signature" element={<ContractSignatures/>} />
           <Route path="payments" element={<Payments/>} />

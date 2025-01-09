@@ -15,6 +15,10 @@ export default function BasicInfoProfessional() {
         navigate('/professional_specifications');
     }
 
+    function handleClick() {
+        navigate('/other_info_professional');
+    }
+
     const [DOY, setDOY] = React.useState('');
     const [FamilyStatus, setFamilyStatus] = React.useState('');
 
@@ -250,7 +254,7 @@ export default function BasicInfoProfessional() {
                     <button className="SearchProfessionalButton">
                         Προεπισκόπηση
                     </button>
-                    <button className="SearchProfessionalButton" style={{marginBottom: '30px'}}>
+                    <button className="SearchProfessionalButton" onClick={handleClick} style={{marginBottom: '30px'}}>
                         Επόμενο
                     </button>
                 </div>
