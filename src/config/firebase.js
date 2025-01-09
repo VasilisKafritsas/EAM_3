@@ -4,16 +4,14 @@ import {getFirestore} from "firebase/firestore";
 import { initializeAuth } from 'firebase/auth';
 
 const firebaseConfig = {
-  apiKey: "API_KEY",
-  authDomain: "PROJECT_ID.firebaseapp.com",
-  // The value of `databaseURL` depends on the location of the database
-  databaseURL: "https://DATABASE_NAME.firebaseio.com",
-  projectId: "PROJECT_ID",
-  storageBucket: "PROJECT_ID.appspot.com",
-  messagingSenderId: "SENDER_ID",
-  appId: "APP_ID",
-  // For Firebase JavaScript SDK v7.20.0 and later, `measurementId` is an optional field
-  measurementId: "G-MEASUREMENT_ID",
+  apiKey: "AIzaSyCHRj9qs7hwWj0T0Gf8x4xEVJUZ42s9w7U",
+  authDomain: "eam-3-5c346.firebaseapp.com",
+  databaseURL: "https://eam-3-5c346-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "eam-3-5c346",
+  storageBucket: "eam-3-5c346.firebasestorage.app",
+  messagingSenderId: "802316833242",
+  appId: "1:802316833242:web:35c86e4663bcc439be30e3",
+  measurementId: "G-V1G88LZMHE"
 };
 
 export const FIREBASE_APP = initializeApp(firebaseConfig);
