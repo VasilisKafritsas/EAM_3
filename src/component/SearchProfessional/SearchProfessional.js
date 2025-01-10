@@ -3,10 +3,11 @@ import BlueBox from "../../BlueBox";
 import {Select, Box, FormControl, InputLabel, MenuItem, FormLabel, RadioGroup, FormControlLabel, Radio, FormGroup, Checkbox, TextField} from '@mui/material';
 import React from "react";
 import { useNavigate } from 'react-router-dom';
-import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
+/*import { DemoContainer } from '@mui/x-date-pickers/internals/demo';*/
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+
 
 export default function SearchProfessional() {
     const navigate = useNavigate();
@@ -125,9 +126,7 @@ export default function SearchProfessional() {
 
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Ημερομηνία Έναρξης</FormLabel>
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
-                        <DemoContainer components={['DatePicker']}>
-                                <DatePicker format="DD/MM/YYYY"/>
-                        </DemoContainer>
+                        <DatePicker format="DD/MM/YYYY"/>
                     </LocalizationProvider>
 
                     <Box sx={{ maxWidth: 300 }} style={{marginTop: '20px'}}>

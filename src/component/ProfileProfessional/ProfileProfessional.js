@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { FIREBASE_AUTH , FIREBASE_DB} from '../../config/firebase';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
+import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from '../Header/Header';
 
@@ -33,11 +34,34 @@ export default function ProfileProfessional() {
         return () => unsubscribe();
     }, []);
 
-    useEffect(() => {
-        if (userId) {
-            fetchUserData(); // Fetch user data only after the user_id is available
+    const fetchUserData = useCallback(async () => {
+        try {
+            const q = query(collection(FIREBASE_DB, 'user'), where('userId', '==', userId)); // Query only data matching the user's UID
+            const querySnapshot = await getDocs(q);
+            const users = querySnapshot.docs.map((doc) => ({
+                id: doc.id,
+                ...doc.data(),
+            }));
+            setUserData(users);
+        } catch (error) {
+            console.error('Error fetching user data:', error);
         }
     }, [userId]);
+
+
+
+    useEffect(() => {
+        const fetchUserDataWrapper = async () => {
+            try {
+                await fetchUserData(); // Fetch user data using the defined fetchUserData function
+            } catch (error) {
+                console.error("Error fetching user data:", error);
+            }
+        };
+        if (userId) {
+            fetchUserDataWrapper(); // Fetch user data only after the user_id is available
+        }
+    }, [userId, fetchUserData]);
 
     const handleLogout = async () => {
         try {
@@ -73,20 +97,7 @@ export default function ProfileProfessional() {
             setFormMessage('Error submitting data. Please try again.');
         }
     };
-
-    const fetchUserData = async () => {
-        try {
-            const q = query(collection(FIREBASE_DB, 'user'), where('userId', '==', userId)); // Query only data matching the user's UID
-            const querySnapshot = await getDocs(q);
-            const users = querySnapshot.docs.map((doc) => ({
-                id: doc.id,
-                ...doc.data(),
-            }));
-            setUserData(users);
-        } catch (error) {
-            console.error('Error fetching user data:', error);
-        }
-    };
+    
 
     if (loading) {
         return <div>Loading...</div>;

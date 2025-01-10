@@ -44,7 +44,7 @@ export default function Login() {
         });
 
         return () => unsubscribe(); // Cleanup subscription
-    }, [navigate, FIREBASE_AUTH]);
+    }, [navigate]);
 
 
     return (

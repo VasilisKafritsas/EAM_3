@@ -2,11 +2,12 @@ import BlueBox from "../../BlueBox";
 import Header from "../Header/Header"
 import { useNavigate } from 'react-router-dom';
 import {FormLabel, TextField, FormControl, FormControlLabel, RadioGroup, Radio, Box, InputLabel, Select, MenuItem} from '@mui/material';
-import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
+import React from "react";
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import React from "react";
+import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
+
 
 export default function BasicInfoProfessional() {
     const navigate = useNavigate();
@@ -76,9 +77,12 @@ export default function BasicInfoProfessional() {
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Ημερομηνία Γέννησης</FormLabel>
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
                         <DemoContainer components={['DatePicker']}>
-                                <DatePicker format="DD/MM/YYYY"/>
+                            <DatePicker format="DD/MM/YYYY"/>
                         </DemoContainer>
                     </LocalizationProvider>
+                        <DemoContainer components={['DatePicker']}>
+                            <DatePicker format="DD/MM/YYYY"/>
+                        </DemoContainer>
 
                     <FormControl style={{marginTop: '20px'}}>
                         <FormLabel id="demo-radio-buttons-group-label" style={{fontSize: '18px', color: 'black'}}>Φύλο</FormLabel>
@@ -257,8 +261,8 @@ export default function BasicInfoProfessional() {
                     <button className="SearchProfessionalButton" onClick={handleClick} style={{marginBottom: '30px'}}>
                         Επόμενο
                     </button>
-                </div>
             </div>
         </div>
+    </div>
     )
 }
