@@ -80,9 +80,6 @@ export default function BasicInfoProfessional() {
                             <DatePicker format="DD/MM/YYYY"/>
                         </DemoContainer>
                     </LocalizationProvider>
-                        <DemoContainer components={['DatePicker']}>
-                            <DatePicker format="DD/MM/YYYY"/>
-                        </DemoContainer>
 
                     <FormControl style={{marginTop: '20px'}}>
                         <FormLabel id="demo-radio-buttons-group-label" style={{fontSize: '18px', color: 'black'}}>Φύλο</FormLabel>

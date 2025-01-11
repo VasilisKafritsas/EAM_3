@@ -2,10 +2,6 @@ import BlueBox from "../../BlueBox";
 import Header from "../Header/Header"
 import { useNavigate } from 'react-router-dom';
 import {FormLabel, TextField, FormControl, FormControlLabel, RadioGroup, Radio, Box, InputLabel, Select, MenuItem} from '@mui/material';
-import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import React from "react";
 
 export default function BasicInfoProfessional() {
@@ -18,17 +14,6 @@ export default function BasicInfoProfessional() {
     function handleClick() {
         navigate('/other_info_professional');
     }
-
-    const [DOY, setDOY] = React.useState('');
-    const [FamilyStatus, setFamilyStatus] = React.useState('');
-
-    const handleChangeDOY = (event) => {
-        setDOY(event.target.value);
-    };
-
-    const handleChangeFamilyStatus = (event) => {
-        setFamilyStatus(event.target.value);
-    };
 
     const [educationLevel, setEducationLevel] = React.useState('');
     const [subOptions, setSubOptions] = React.useState([]);

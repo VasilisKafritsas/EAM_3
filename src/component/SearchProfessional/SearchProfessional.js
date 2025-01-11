@@ -16,18 +16,76 @@ export default function SearchProfessional() {
         navigate('/guardian_specifications');
     }
 
-    const [age, setAge] = React.useState('');
+    const [municipality, setΜunicipality] = React.useState('');
+    const [workingHours, setWorkingHours] = React.useState('');
+    const [EmploymentPeriod, setEmploymentPeriod] = React.useState('');
+    const [ChildAge, setChildAge] = React.useState('');
+    const [LevelOfStudy, setLevelOfStudy] = React.useState('');
+    const [LevelOfExperience, setLevelOfExperience] = React.useState('');
 
-    const handleChange = (event) => {
-        setAge(event.target.value);
+    const [errors, setErrors] = React.useState({ municipality: false, workingHours: false, EmploymentPeriod: false, ChildAge: false, LevelOfStudy: false, LevelOfExperience: false });
+
+    const handleChangeMunicipality = (event) => {
+        setΜunicipality(event.target.value);
+        setErrors((prev) => ({ ...prev, municipality: false }));
+    };
+
+    const handleChangeWorkingHours = (event) => {
+        setWorkingHours(event.target.value);
+        setErrors((prev) => ({ ...prev, workingHours: false }));
+    };
+
+    const handleChangeEmploymentPeriod = (event) => {
+        setEmploymentPeriod(event.target.value);
+        setErrors((prev) => ({ ...prev, EmploymentPeriod: false }));
+    };
+
+    const handleChangeChildAge = (event) => {
+        setChildAge(event.target.value);
+        setErrors((prev) => ({ ...prev, ChildAge: false }));
+    };
+
+    const handleChangeLevelOfStudy = (event) => {
+        setLevelOfStudy(event.target.value);
+        setErrors((prev) => ({ ...prev, LevelOfStudy: false }));
+    };
+
+    const handleChangeLevelOfExperience = (event) => {
+        setLevelOfExperience(event.target.value);
+        setErrors((prev) => ({ ...prev, LevelOfExperience: false }));
     };
 
     function handleClick1() {
-        navigate('/search_professional_preview');
+        const newErrors = {
+            municipality: !municipality,
+            workingHours: !workingHours,
+            EmploymentPeriod: !EmploymentPeriod,
+            ChildAge: !ChildAge,
+            LevelOfStudy: !LevelOfStudy,
+            LevelOfExperience: !LevelOfExperience,
+        };
+        setErrors(newErrors);
+
+        if (!newErrors.municipality && !newErrors.workingHours && !newErrors.EmploymentPeriod && !newErrors.ChildAge && !newErrors.LevelOfStudy && !newErrors.LevelOfExperience) {
+            navigate('/search_professional_preview');
+        }
+
     }
 
     function handleClick2() {
-        navigate('/search_results');
+        const newErrors = {
+            municipality: !municipality,
+            workingHours: !workingHours,
+            EmploymentPeriod: !EmploymentPeriod,
+            ChildAge: !ChildAge,
+            LevelOfStudy: !LevelOfStudy,
+            LevelOfExperience: !LevelOfExperience,
+        };
+        setErrors(newErrors);
+
+        if (!newErrors.municipality && !newErrors.workingHours && !newErrors.EmploymentPeriod && !newErrors.ChildAge && !newErrors.LevelOfStudy && !newErrors.LevelOfExperience) {
+            navigate('/search_results');
+        }
     }
 
     return (
@@ -45,14 +103,28 @@ export default function SearchProfessional() {
                             <Select
                                 labelId="demo-simple-select-label"
                                 id="demo-simple-select"
-                                value={age}
+                                value={municipality}
                                 label=""
-                                onChange={handleChange}
+                                onChange={handleChangeMunicipality}
+                                sx={{
+                                    '& .MuiOutlinedInput-notchedOutline': {
+                                        borderColor: errors.municipality ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                                    },
+                                    '&:hover .MuiOutlinedInput-notchedOutline': {
+                                        borderColor: errors.municipality ? 'red' : 'black',
+                                    },
+                                    '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                        borderColor: errors.municipality ? 'red' : '#1976d2',
+                                    },
+                                }}
                             >
                                 <MenuItem value={10}>Αβδήρων</MenuItem>
                                 <MenuItem value={20}>Αλεξανδρούπολης</MenuItem>
                                 <MenuItem value={30}>Καβάλας</MenuItem>
                             </Select>
+                            {errors.municipality && (
+                                <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επιλέξτε δήμο</div>
+                            )}
                         </FormControl>
                     </Box>
 
@@ -121,8 +193,28 @@ export default function SearchProfessional() {
                     id="outlined-textarea"
                     placeholder="π.χ.  8π.μ. - 4μ.μ."
                     multiline
+                    required
                     style={{marginTop: '5px', width: '300px'}}
+                    value={workingHours}
+                    onChange={handleChangeWorkingHours}
+                    error={errors.workingHours}
+                    sx={{
+                        '& .MuiOutlinedInput-root': {
+                            '& fieldset': {
+                                borderColor: errors.workingHours ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                            },
+                            '&:hover fieldset': {
+                                borderColor: errors.workingHours ? 'red' : 'black',
+                            },
+                            '&.Mui-focused fieldset': {
+                                borderColor: errors.workingHours ? 'red' : '#1976d2',
+                            },
+                        },
+                    }}
                     />  <br/>
+                    {errors.workingHours && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επιλέξτε ώρες απασχόλησης</div> 
+                    )}
 
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Ημερομηνία Έναρξης</FormLabel>
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -136,9 +228,23 @@ export default function SearchProfessional() {
                             <Select
                                 labelId="demo-simple-select-label"
                                 id="demo-simple-select"
-                                value={age}
+                                value={EmploymentPeriod}
                                 label=""
-                                onChange={handleChange}
+                                onChange={handleChangeEmploymentPeriod}
+                                error={errors.EmploymentPeriod}
+                                sx={{
+                                    '& .MuiOutlinedInput-root': {
+                                        '& fieldset': {
+                                            borderColor: errors.EmploymentPeriod ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                                        },
+                                        '&:hover fieldset': {
+                                            borderColor: errors.EmploymentPeriod ? 'red' : 'black',
+                                        },
+                                        '&.Mui-focused fieldset': {
+                                            borderColor: errors.EmploymentPeriod ? 'red' : '#1976d2',
+                                        },
+                                    },
+                                }}
                             >
                                 <MenuItem value={1}>1 μήνα</MenuItem>
                                 <MenuItem value={2}>2 μήνες</MenuItem>
@@ -156,6 +262,9 @@ export default function SearchProfessional() {
                             </Select>
                         </FormControl>
                     </Box>
+                    {errors.EmploymentPeriod && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επιλέξτε διάστημα απασχόλησης</div> 
+                    )}
 
                     <Box sx={{ maxWidth: 300 }} style={{marginTop: '20px'}}>
                         <FormLabel component="legend" style={{fontSize: '18px', color: 'black'}}>Ηλικία Παιδιού</FormLabel>
@@ -164,9 +273,23 @@ export default function SearchProfessional() {
                             <Select
                                 labelId="demo-simple-select-label"
                                 id="demo-simple-select"
-                                value={age}
+                                value={ChildAge}
                                 label=""
-                                onChange={handleChange}
+                                onChange={handleChangeChildAge}
+                                error={errors.ChildAge}
+                                sx={{
+                                    '& .MuiOutlinedInput-root': {
+                                        '& fieldset': {
+                                            borderColor: errors.ChildAge ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                                        },
+                                        '&:hover fieldset': {
+                                            borderColor: errors.ChildAge ? 'red' : 'black',
+                                        },
+                                        '&.Mui-focused fieldset': {
+                                            borderColor: errors.ChildAge ? 'red' : '#1976d2',
+                                        },
+                                    },
+                                }}
                             >
                                 <MenuItem value={1}>1 μήνα</MenuItem>
                                 <MenuItem value={2}>2 μηνών</MenuItem>
@@ -201,6 +324,9 @@ export default function SearchProfessional() {
                             </Select>
                         </FormControl>
                     </Box>
+                    {errors.ChildAge && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επιλέξτε ηλικία παιδιού</div> 
+                    )}
 
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Ηλικία Νταντάς</FormLabel>
                     <TextField
@@ -217,18 +343,35 @@ export default function SearchProfessional() {
                             <Select
                                 labelId="demo-simple-select-label"
                                 id="demo-simple-select"
-                                value={age}
+                                value={LevelOfStudy}
                                 label=""
-                                onChange={handleChange}
+                                onChange={handleChangeLevelOfStudy}
+                                error={errors.LevelOfStudy}
+                                sx={{
+                                    '& .MuiOutlinedInput-root': {
+                                        '& fieldset': {
+                                            borderColor: errors.LevelOfStudy ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                                        },
+                                        '&:hover fieldset': {
+                                            borderColor: errors.LevelOfStudy ? 'red' : 'black',
+                                        },
+                                        '&.Mui-focused fieldset': {
+                                            borderColor: errors.LevelOfStudy ? 'red' : '#1976d2',
+                                        },
+                                    },
+                                }}
                             >
-                                <MenuItem value={1}>Δευτεροβάθμια Επαγγελματική Εκπαίδευση</MenuItem>
-                                <MenuItem value={2}>Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
-                                <MenuItem value={3}>Ανώτατη Εκπαίδευση</MenuItem>
-                                <MenuItem value={4}>Μεταδευτεροβάθμια Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
-                                <MenuItem value={3}>Διαδικτυακή Εκπαίδευση</MenuItem>
+                                <MenuItem value={'Δευτεροβάθμια'}>Δευτεροβάθμια Επαγγελματική Εκπαίδευση</MenuItem>
+                                <MenuItem value={'Επαγγελματική'}>Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
+                                <MenuItem value={'Ανώτατη'}>Ανώτατη Εκπαίδευση</MenuItem>
+                                <MenuItem value={'Μεταδευτεροβάθμια'}>Μεταδευτεροβάθμια Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
+                                <MenuItem value={'Διαδικτυακή'}>Διαδικτυακή Εκπαίδευση</MenuItem>
                             </Select>
                         </FormControl>
                     </Box>
+                    {errors.LevelOfStudy && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επιλέξτε επίπεδο σπουδών</div> 
+                    )}
 
                     <Box sx={{ maxWidth: 300 }} style={{marginTop: '20px'}}>
                         <FormLabel component="legend" style={{fontSize: '18px', color: 'black'}}>Επίπεδο εμπειρίας</FormLabel>
@@ -237,9 +380,23 @@ export default function SearchProfessional() {
                             <Select
                                 labelId="demo-simple-select-label"
                                 id="demo-simple-select"
-                                value={age}
+                                value={LevelOfExperience}
                                 label=""
-                                onChange={handleChange}
+                                onChange={handleChangeLevelOfExperience}
+                                error={errors.workingHours}
+                                sx={{
+                                    '& .MuiOutlinedInput-root': {
+                                        '& fieldset': {
+                                            borderColor: errors.workingHours ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                                        },
+                                        '&:hover fieldset': {
+                                            borderColor: errors.workingHours ? 'red' : 'black',
+                                        },
+                                        '&.Mui-focused fieldset': {
+                                            borderColor: errors.workingHours ? 'red' : '#1976d2',
+                                        },
+                                    },
+                                }}
                             >
                                 <MenuItem value={1}>1 μήνα</MenuItem>
                                 <MenuItem value={2}>2 μήνες</MenuItem>
@@ -247,6 +404,9 @@ export default function SearchProfessional() {
                             </Select>
                         </FormControl>
                     </Box>
+                    {errors.LevelOfExperience && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επιλέξτε επίπεδο εμπειρίας</div> 
+                    )}
 
                     <FormControl style={{marginTop: '20px'}}>
                         <FormLabel id="demo-radio-buttons-group-label" style={{fontSize: '18px', color: 'black'}}>Φύλο Επαγγελματία</FormLabel>
