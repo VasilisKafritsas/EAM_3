@@ -134,13 +134,13 @@ export default function BasicInfoProfessional() {
                         style={{ marginTop: '10px', display: 'block' }}
                         
                         
-                    />  <br/>
+                    /> 
                     
                     {selectedFile1 && (
                         <div style={{ marginTop: '10px', fontSize: '20px' }}>
                             Επιλεγμένο αρχείο: {selectedFile1.name}
                         </div>
-                    )}
+                    )}  <br/>
 
                     <FormControl style={{marginTop: '20px'}}>
                         <FormLabel id="demo-radio-buttons-group-label" style={{fontSize: '18px', color: 'black'}}>Πιστοποίηση σε Πρώτες Βοήθειες</FormLabel>
@@ -161,13 +161,13 @@ export default function BasicInfoProfessional() {
                         //inputProps={{ accept: '.pdf, .doc, .docx, .jpg, .png' }}
                         style={{ marginTop: '10px', display: 'block' }}
                         
-                    />  <br/>
+                    /> 
                     
                     {selectedFile2 && (
                         <div style={{ marginTop: '10px', fontSize: '20px' }}>
                             Επιλεγμένο αρχείο: {selectedFile2.name}
                         </div>
-                    )}
+                    )}  <br/>
 
                     <div style={{fontSize: '20px', fontWeight: 'bold', marginTop: '20px'}}>Πιστοποιητικά Υγείας</div>
 
@@ -176,39 +176,39 @@ export default function BasicInfoProfessional() {
                         type="file"
                         onChange={handleFileChange3}
                         style={{ marginTop: '10px', display: 'block' }}
-                    />  <br/>
+                    /> 
 
                     {selectedFile3 && (
                         <div style={{ marginTop: '10px', fontSize: '20px' }}>
                             Επιλεγμένο αρχείο: {selectedFile3.name}
                         </div>
-                    )}
+                    )}  <br/>
 
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Πιστοποιητικό Υγείας - Δερματολόγος</FormLabel>
                     <TextField
                         type="file"
                         onChange={handleFileChange4}
                         style={{ marginTop: '10px', display: 'block' }}
-                    />  <br/>
+                    /> 
 
                     {selectedFile4 && (
                         <div style={{ marginTop: '10px', fontSize: '20px' }}>
                             Επιλεγμένο αρχείο: {selectedFile4.name}
                         </div>
-                    )}
+                    )}  <br/>
 
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Πιστοποιητικό Υγείας - Ψυχικής Υγείας *</FormLabel>
                     <TextField
                         type="file"
                         onChange={handleFileChange5}
                         style={{ marginTop: '10px', display: 'block' }}
-                    />  <br/>
+                    /> 
 
                     {selectedFile5 && (
                         <div style={{ marginTop: '10px', fontSize: '20px' }}>
                             Επιλεγμένο αρχείο: {selectedFile5.name}
                         </div>
-                    )}
+                    )}  <br/>
 
                     <div style={{fontSize: '20px', fontWeight: 'bold', marginTop: '20px'}}>Άλλα Πιστοποιητικά και Υπεύθυνη Δήλωση</div>
 
@@ -217,13 +217,13 @@ export default function BasicInfoProfessional() {
                         type="file"
                         onChange={handleFileChange6}
                         style={{ marginTop: '10px', display: 'block' }}
-                    />  <br/>
+                    /> 
 
                     {selectedFile6 && (
                         <div style={{ marginTop: '10px', fontSize: '20px' }}>
                             Επιλεγμένο αρχείο: {selectedFile6.name}
                         </div>
-                    )}
+                    )}  <br/>
 
                     <div style={{fontSize: '20px', fontWeight: 'bold', marginTop: '20px'}}>Επιπλέον Στοιχεία για Αλλοδαπούς</div>
 
@@ -232,12 +232,13 @@ export default function BasicInfoProfessional() {
                         type="file"
                         onChange={handleFileChange7}
                         style={{ marginTop: '10px', display: 'block' }}
-                    />  <br/>
+                    />  
+
                     {selectedFile7 && (
                         <div style={{ marginTop: '10px', fontSize: '20px' }}>
                             Επιλεγμένο αρχείο: {selectedFile7.name}
                         </div>
-                    )}
+                    )} <br/>
 
                     <button
                         className="backbutton"

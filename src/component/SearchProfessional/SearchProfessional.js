@@ -1,6 +1,6 @@
 import Header from "../Header/Header"
 import BlueBox from "../../BlueBox";
-import {Select, Box, FormControl, InputLabel, MenuItem, FormLabel, RadioGroup, FormControlLabel, Radio, FormGroup, Checkbox, TextField} from '@mui/material';
+import {Select, Box, FormControl, InputLabel, MenuItem, FormLabel, RadioGroup, FormControlLabel, Radio, ListItemText, Checkbox, TextField} from '@mui/material';
 import React from "react";
 import { useNavigate } from 'react-router-dom';
 /*import { DemoContainer } from '@mui/x-date-pickers/internals/demo';*/
@@ -20,10 +20,23 @@ export default function SearchProfessional() {
     const [workingHours, setWorkingHours] = React.useState('');
     const [EmploymentPeriod, setEmploymentPeriod] = React.useState('');
     const [ChildAge, setChildAge] = React.useState('');
+    const [NannyAge, setNannyAge] = React.useState('');
     const [LevelOfStudy, setLevelOfStudy] = React.useState('');
     const [LevelOfExperience, setLevelOfExperience] = React.useState('');
+    // const [StartDate, setStartDate] = React.useState('');
+    const [workingDays, setWorkingDays] = React.useState([]);
 
-    const [errors, setErrors] = React.useState({ municipality: false, workingHours: false, EmploymentPeriod: false, ChildAge: false, LevelOfStudy: false, LevelOfExperience: false });
+    const daysOfWeek = [
+        'Δευτέρα',
+        'Τρίτη',
+        'Τετάρτη',
+        'Πέμπτη',
+        'Παρασκευή',
+        'Σάββατο',
+        'Κυριακή',
+    ];
+
+    const [errors, setErrors] = React.useState({ municipality: false, workingHours: false, EmploymentPeriod: false, ChildAge: false, NannyAge: false, LevelOfStudy: false, LevelOfExperience: false, StartDate: false });
 
     const handleChangeMunicipality = (event) => {
         setΜunicipality(event.target.value);
@@ -45,6 +58,11 @@ export default function SearchProfessional() {
         setErrors((prev) => ({ ...prev, ChildAge: false }));
     };
 
+    const handleChangeNannyAge = (event) => {
+        setNannyAge(event.target.value);
+        setErrors((prev) => ({ ...prev, NannyAge: false }));
+    };
+
     const handleChangeLevelOfStudy = (event) => {
         setLevelOfStudy(event.target.value);
         setErrors((prev) => ({ ...prev, LevelOfStudy: false }));
@@ -55,18 +73,32 @@ export default function SearchProfessional() {
         setErrors((prev) => ({ ...prev, LevelOfExperience: false }));
     };
 
+    // const handleChangeStartDate = (event) => {
+    //     setStartDate(event.target.value);
+    //     setErrors((prev) => ({ ...prev, StartDate: false }));
+    // };
+
+    const handleChangeWorkingDays = (event) => {
+        const { value } = event.target;
+        setWorkingDays(typeof value === 'string' ? value.split(',') : value);
+        setErrors((prev) => ({ ...prev, workingDays: false }));
+    };
+
     function handleClick1() {
         const newErrors = {
             municipality: !municipality,
             workingHours: !workingHours,
             EmploymentPeriod: !EmploymentPeriod,
             ChildAge: !ChildAge,
+            NannyAge: !NannyAge,
             LevelOfStudy: !LevelOfStudy,
             LevelOfExperience: !LevelOfExperience,
+            // StartDate: !StartDate,
+            workingDays: workingDays.length === 0,
         };
         setErrors(newErrors);
 
-        if (!newErrors.municipality && !newErrors.workingHours && !newErrors.EmploymentPeriod && !newErrors.ChildAge && !newErrors.LevelOfStudy && !newErrors.LevelOfExperience) {
+        if (!newErrors.municipality && !newErrors.workingHours && !newErrors.EmploymentPeriod && !newErrors.ChildAge && !newErrors.NannyAge &&  !newErrors.LevelOfStudy && !newErrors.LevelOfExperience && !newErrors.StartDate && !newErrors.workingDays) {
             navigate('/search_professional_preview');
         }
 
@@ -78,12 +110,15 @@ export default function SearchProfessional() {
             workingHours: !workingHours,
             EmploymentPeriod: !EmploymentPeriod,
             ChildAge: !ChildAge,
+            NannyAge: !NannyAge,
             LevelOfStudy: !LevelOfStudy,
             LevelOfExperience: !LevelOfExperience,
+            // StartDate: !StartDate,
+            workingDays: workingDays.length === 0,
         };
         setErrors(newErrors);
 
-        if (!newErrors.municipality && !newErrors.workingHours && !newErrors.EmploymentPeriod && !newErrors.ChildAge && !newErrors.LevelOfStudy && !newErrors.LevelOfExperience) {
+        if (!newErrors.municipality && !newErrors.workingHours && !newErrors.EmploymentPeriod && !newErrors.ChildAge && !newErrors.NannyAge && !newErrors.LevelOfStudy && !newErrors.LevelOfExperience && !newErrors.StartDate && !newErrors.workingDays) {
             navigate('/search_results');
         }
     }
@@ -140,53 +175,46 @@ export default function SearchProfessional() {
                         </RadioGroup>
                     </FormControl> <br/>
 
-                    <FormControl component="fieldset" style={{marginTop: '20px'}}>
-                        <FormLabel component="legend" style={{fontSize: '18px', color: 'black'}}>Ημέρες Απασχόλησης</FormLabel>
-                        <FormGroup aria-label="position" row style={{width: '100px'}}>
-                            <FormControlLabel
-                            value="end"
-                            control={<Checkbox />}
-                            label="Δευτέρα"
-                            labelPlacement="end"
-                            />
-                            <FormControlLabel
-                            value="end"
-                            control={<Checkbox />}
-                            label="Τρίτη"
-                            labelPlacement="end"
-                            />
-                            <FormControlLabel
-                            value="end"
-                            control={<Checkbox />}
-                            label="Τετάρτη"
-                            labelPlacement="end"
-                            />
-                            <FormControlLabel
-                            value="end"
-                            control={<Checkbox />}
-                            label="Πέμπτη"
-                            labelPlacement="end"
-                            />
-                            <FormControlLabel
-                            value="end"
-                            control={<Checkbox />}
-                            label="Παρασκευή"
-                            labelPlacement="end"
-                            />
-                            <FormControlLabel
-                            value="end"
-                            control={<Checkbox />}
-                            label="Σάββατο"
-                            labelPlacement="end"
-                            />
-                            <FormControlLabel
-                            value="end"
-                            control={<Checkbox />}
-                            label="Κυριακή"
-                            labelPlacement="end"
-                            />
-                        </FormGroup>
-                    </FormControl> <br/>
+                    <FormLabel component="legend" style={{ fontSize: '18px', color: 'black', marginTop: '20px' }}>
+                        Ημέρες Απασχόλησης
+                    </FormLabel>
+                    <FormControl fullWidth error={errors.workingDays} sx={{ marginTop: '10px', maxWidth: 300 }}>
+                        <InputLabel
+                            id="days-of-week-label"
+                            style={{ color: errors.workingDays ? 'red' : 'black' }}
+                        >
+                            Επιλέξτε ημέρες απασχόλησης
+                        </InputLabel>
+                        <Select
+                            labelId="days-of-week-label"
+                            id="days-of-week-select"
+                            multiple
+                            value={workingDays}
+                            onChange={handleChangeWorkingDays}
+                            renderValue={(selected) => selected.join(', ')}
+                            sx={{
+                                '& .MuiOutlinedInput-notchedOutline': {
+                                    borderColor: errors.workingDays ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                                },
+                                '&:hover .MuiOutlinedInput-notchedOutline': {
+                                    borderColor: errors.workingDays ? 'red' : 'black',
+                                },
+                                '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                    borderColor: errors.workingDays ? 'red' : '#1976d2',
+                                },
+                            }}
+                        >
+                            {daysOfWeek.map((day) => (
+                                <MenuItem key={day} value={day}>
+                                    <Checkbox checked={workingDays.indexOf(day) > -1} />
+                                    <ListItemText primary={day} />
+                                </MenuItem>
+                            ))}
+                        </Select>
+                        {errors.workingDays && (
+                            <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επιλέξτε τουλάχιστον μία ημέρα</div>
+                        )}
+                    </FormControl>
 
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Ώρες Απασχόλησης</FormLabel>
                     <TextField
@@ -218,8 +246,34 @@ export default function SearchProfessional() {
 
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Ημερομηνία Έναρξης</FormLabel>
                     <LocalizationProvider dateAdapter={AdapterDayjs}>
-                        <DatePicker format="DD/MM/YYYY"/>
+                        <DatePicker
+                            format="DD/MM/YYYY"
+                            // value={StartDate}
+                            // onChange={handleChangeStartDate}
+                            // renderInput={(params) => (
+                            //     <TextField
+                            //         {...params}
+                            //         error={errors.StartDate}
+                            //         sx={{
+                            //             '& .MuiOutlinedInput-root': {
+                            //                 '& fieldset': {
+                            //                     borderColor: errors.StartDate ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                            //                 },
+                            //                 '&:hover fieldset': {
+                            //                     borderColor: errors.StartDate ? 'red' : 'black',
+                            //                 },
+                            //                 '&.Mui-focused fieldset': {
+                            //                     borderColor: errors.StartDate ? 'red' : '#1976d2',
+                            //                 },
+                            //             },
+                            //         }}
+                            //     />
+                            // )}
+                        />
                     </LocalizationProvider>
+                    {/* {errors.StartDate && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επιλέξτε ημερομηνία έναρξης</div> 
+                    )} */}
 
                     <Box sx={{ maxWidth: 300 }} style={{marginTop: '20px'}}>
                         <FormLabel component="legend" style={{fontSize: '18px', color: 'black'}}>Διάστημα Απασχόλησης</FormLabel>
@@ -334,7 +388,26 @@ export default function SearchProfessional() {
                     placeholder="π.χ.  22"
                     multiline
                     style={{marginTop: '5px', width: '300px'}}
+                    value={NannyAge}
+                    onChange={handleChangeNannyAge}
+                    error={errors.NannyAge}
+                    sx={{
+                        '& .MuiOutlinedInput-root': {
+                            '& fieldset': {
+                                borderColor: errors.NannyAge ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                            },
+                            '&:hover fieldset': {
+                                borderColor: errors.NannyAge ? 'red' : 'black',
+                            },
+                            '&.Mui-focused fieldset': {
+                                borderColor: errors.NannyAge ? 'red' : '#1976d2',
+                            },
+                        },
+                    }}
                     />
+                    {errors.NannyAge && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επιλέξτε ηλικία νταντάς</div> 
+                    )}
 
                     <Box sx={{ maxWidth: 300 }} style={{marginTop: '20px'}}>
                         <FormLabel component="legend" style={{fontSize: '18px', color: 'black'}}>Επίπεδο Σπουδών</FormLabel>
