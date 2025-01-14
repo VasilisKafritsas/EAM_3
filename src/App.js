@@ -22,6 +22,7 @@ import OtherInfoProfessional from './component/OtherInfoProfessional/OtherInfoPr
 import Contracts from './component/Contracts/Contracts';
 import ContractSignatures from './component/ContractSignatures/ContractSignatures';
 import Payments from './component/Payments/Payments';
+import Chats from './component/Chats/Chats';
 
 function App() {
   
@@ -50,6 +51,7 @@ function App() {
           <Route path="contracts" element={<Contracts/>} />
           <Route path="contract_signature" element={<ContractSignatures/>} />
           <Route path="payments" element={<Payments/>} />
+          <Route path="chats" element={<Chats/>} />
         </Routes>
       </BrowserRouter>
     </div>

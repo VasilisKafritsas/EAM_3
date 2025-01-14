@@ -31,6 +31,10 @@ export default function ProfileGuardian() {
     function handleClickPayments() {
         navigate('/payments');
     }
+
+    function handleClickChats() {
+        navigate('/chats');
+    }
     // const [email, setEmail] = useState(null);
     // const [userId, setUserId] = useState(null); // Store the user ID
     // const [loading, setLoading] = useState(true);
@@ -180,7 +184,7 @@ export default function ProfileGuardian() {
                 <div style={{display: 'flex', flexDirection: 'column'}}>
                     <button
                             className="profilebutton"
-                            onClick={''}
+                            onClick={handleClickChats}
                         >
                             Συνομιλίες
                     </button>
