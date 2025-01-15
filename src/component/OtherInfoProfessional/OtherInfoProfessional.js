@@ -91,24 +91,42 @@ export default function BasicInfoProfessional() {
 
                     <div style={{fontSize: '20px', fontWeight: 'bold', marginTop: '20px'}}>Εκπαίδευση και Πιστοποιήσεις</div>
 
-                    <Box sx={{ maxWidth: 300 }} style={{marginTop: '20px'}}>
-                        <FormLabel component="legend" style={{fontSize: '18px', color: 'black'}}>Επίπεδο Εκπαίδευσης</FormLabel>
-                        <FormControl fullWidth>
-                            <InputLabel id="demo-simple-select-label" style={{color: 'black'}}>Επιλέξτε</InputLabel>
-                            <Select
-                                labelId="demo-simple-select-label"
-                                id="demo-simple-select"
-                                value={educationLevel}
-                                label=""
-                                onChange={handleChangeEducationLevel}
-                            >
-                                <MenuItem value={10}>Δευτεροβάθμια Επαγγελματική Εκπαίδευση</MenuItem>
-                                <MenuItem value={20}>Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
-                                <MenuItem value={30}>Ανώτατη Εκπαίδευση</MenuItem>
-                                <MenuItem value={40}>Μεταδευτεροβάθμια Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
-                                <MenuItem value={50}>Διαδικτυακή Εκπαίδευση</MenuItem>
-                            </Select>
-                        </FormControl>
+                    <Box sx={{ marginTop: '20px' }}>
+                        <FormLabel component="legend" style={{ fontSize: '18px', color: 'black' }}>Επίπεδο Εκπαίδευσης</FormLabel>
+                        <div style={{ display: 'flex', flexDirection: 'row', gap: '20px' }}>
+                            <FormControl fullWidth style={{ maxWidth: '300px' }}>
+                                <InputLabel id="demo-simple-select-label" style={{ color: 'black' }}>Επιλέξτε</InputLabel>
+                                <Select
+                                    labelId="demo-simple-select-label"
+                                    id="demo-simple-select"
+                                    value={educationLevel}
+                                    label=""
+                                    onChange={handleChangeEducationLevel}
+                                >
+                                    <MenuItem value={10}>Δευτεροβάθμια Επαγγελματική Εκπαίδευση</MenuItem>
+                                    <MenuItem value={20}>Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
+                                    <MenuItem value={30}>Ανώτατη Εκπαίδευση</MenuItem>
+                                    <MenuItem value={40}>Μεταδευτεροβάθμια Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
+                                    <MenuItem value={50}>Διαδικτυακή Εκπαίδευση</MenuItem>
+                                </Select>
+                            </FormControl>
+                            <div style={{
+                                backgroundColor: '#ffc4c4',
+                                border: '1px solid #ff3d3d',
+                                borderRadius: '8px',
+                                padding: '10px',
+                                maxWidth: '1000px',
+                                fontSize: '14px',
+                                textAlign: 'left'
+                            }}>
+                                Αν δεν ανήκετε στις παραπάνω ειδικότητες πρέπει να παρακολουθήσετε το 
+                                <a href="https://howto.gov.gr/login/?wantsurl=/course/view.php?id=59"> Διαδικτυακό Μάθημα Επαγγελματιών Νταντάδων</a><br />
+                                και αφού το ολοκληρώσετε με επιτυχία να επιστρέψετε στην εφαρμογή και στο
+                                <div style={{ fontWeight: 'bold' }}>Επίπεδο Εκπαίδευσης</div>
+                                να επιλέξετε
+                                <div style={{ fontWeight: 'bold' }}>Διαδικτυακή Εκπαίδευση</div>
+                            </div>
+                        </div>
                     </Box>
 
                     {subOptions.length > 0 && (
