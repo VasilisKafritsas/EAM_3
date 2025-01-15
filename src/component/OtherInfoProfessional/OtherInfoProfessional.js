@@ -4,15 +4,11 @@ import { useNavigate } from 'react-router-dom';
 import {FormLabel, TextField, FormControl, FormControlLabel, RadioGroup, Radio, Box, InputLabel, Select, MenuItem} from '@mui/material';
 import React from "react";
 
-export default function BasicInfoProfessional() {
+export default function OtherInfoProfessional() {
     const navigate = useNavigate();
             
     function handleClickBack() {
         navigate('/basic_info_professional');
-    }
-
-    function handleClick() {
-        navigate('/other_info_professional');
     }
 
     const [educationLevel, setEducationLevel] = React.useState('');
@@ -24,6 +20,7 @@ export default function BasicInfoProfessional() {
     const [selectedFile5, setSelectedFile5] = React.useState(null);
     const [selectedFile6, setSelectedFile6] = React.useState(null);
     const [selectedFile7, setSelectedFile7] = React.useState(null);
+    //const [error, setError] = React.useState({selectedFile1: false});
 
     const handleChangeEducationLevel = (event) => {
         const level = event.target.value;
@@ -53,7 +50,18 @@ export default function BasicInfoProfessional() {
 
     const handleFileChange1 = (event) => {
         setSelectedFile1(event.target.files[0]);
+        //setError(false);
     };
+
+
+    const handleClick = () => {
+        // if (!selectedFile1 ) {
+        //     setError(true);
+        //     return;
+        // }
+        navigate('/terms_acceptance_professional');
+    };
+
 
     const handleFileChange2 = (event) => {
         setSelectedFile2(event.target.files[0]);
@@ -150,7 +158,7 @@ export default function BasicInfoProfessional() {
                         type="file"
                         onChange={handleFileChange1}
                         style={{ marginTop: '10px', display: 'block' }}
-                        
+                        required
                         
                     /> 
                     
@@ -159,6 +167,10 @@ export default function BasicInfoProfessional() {
                             Επιλεγμένο αρχείο: {selectedFile1.name}
                         </div>
                     )}  <br/>
+
+                    {/* {error && !selectedFile1 && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το δικαιολογητικό εκπαίδευσης σας</div>
+                    )} */}
 
                     <FormControl style={{marginTop: '20px'}}>
                         <FormLabel id="demo-radio-buttons-group-label" style={{fontSize: '18px', color: 'black'}}>Πιστοποίηση σε Πρώτες Βοήθειες</FormLabel>

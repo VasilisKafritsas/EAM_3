@@ -530,9 +530,13 @@ export default function SearchProfessional() {
                                     },
                                 }}
                             >
-                                <MenuItem value={1}>1 μήνα</MenuItem>
-                                <MenuItem value={2}>2 μήνες</MenuItem>
-                                <MenuItem value={3}>3 μήνες</MenuItem>
+                                <MenuItem value={1}>Οποιοδήποτε</MenuItem>
+                                <MenuItem value={2}>6 μήνες</MenuItem>
+                                <MenuItem value={3}>1 χρόνος</MenuItem>
+                                <MenuItem value={4}>1,5 χρόνος</MenuItem>
+                                <MenuItem value={5}>2 χρόνια</MenuItem>
+                                <MenuItem value={6}>2,5 χρόνια</MenuItem>
+                                <MenuItem value={7}>3 χρόνια</MenuItem>
                             </Select>
                         </FormControl>
                     </Box>
