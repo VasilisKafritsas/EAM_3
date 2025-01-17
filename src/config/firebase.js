@@ -2,6 +2,7 @@ import {initializeApp} from "firebase/app";
 import {browserLocalPersistence} from "firebase/auth";
 import {getFirestore} from "firebase/firestore";
 import { initializeAuth } from 'firebase/auth';
+import { getAnalytics } from 'firebase/analytics';
 
 const firebaseConfig = {
   apiKey: "AIzaSyCHRj9qs7hwWj0T0Gf8x4xEVJUZ42s9w7U",
@@ -19,3 +20,4 @@ export const FIREBASE_AUTH = initializeAuth(FIREBASE_APP, {
   persistence: browserLocalPersistence,
 });
 export const FIREBASE_DB = getFirestore(FIREBASE_APP);
+export const FIREBASE_ANALYTICS = getAnalytics(FIREBASE_APP);
