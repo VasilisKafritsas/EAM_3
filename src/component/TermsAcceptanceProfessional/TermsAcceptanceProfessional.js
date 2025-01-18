@@ -17,7 +17,8 @@ export default function TermsAcceptanceProfessional () {
                 <div style={{display: 'flex', flexDirection: 'column', marginLeft: '40px', marginTop: '24px'}}>
                     
                     <div style={{fontSize: '24px', fontWeight: 'bold', textAlign: 'left', textDecoration: 'underline'}}>Αποδοχή και Οριστική Υποβολή</div>
-                    
+                    <div style={{fontSize: '18px', textAlign: 'left', marginTop: '18px'}}>ΥΠΕΥΘΥΝΗ ΔΗΛΩΣΗ</div>
+
                     <div style={{ display: 'flex', flexDirection: 'row', gap: '10px', marginTop: '20px' }}>
                         <button
                             className="backbutton"

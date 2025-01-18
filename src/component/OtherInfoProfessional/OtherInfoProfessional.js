@@ -21,10 +21,12 @@ export default function OtherInfoProfessional() {
     const [selectedFile6, setSelectedFile6] = React.useState(null);
     const [selectedFile7, setSelectedFile7] = React.useState(null);
     //const [error, setError] = React.useState({selectedFile1: false});
+    const [error, setError] = React.useState(false);
 
     const handleChangeEducationLevel = (event) => {
         const level = event.target.value;
         setEducationLevel(level);
+        setError(false);
 
         switch(level) {
             case 10:
@@ -50,37 +52,66 @@ export default function OtherInfoProfessional() {
 
     const handleFileChange1 = (event) => {
         setSelectedFile1(event.target.files[0]);
-        //setError(false);
+        setError(false);
     };
 
 
     const handleClick = () => {
-        // if (!selectedFile1 ) {
-        //     setError(true);
-        //     return;
-        // }
+        if (!educationLevel) {
+            setError(true);
+            return;
+        }
+        if (!selectedFile1) {
+            setError(true);
+            return;
+        }
+        if (!selectedFile2) {
+            setError(true);
+            return;
+        }
+        if (!selectedFile3) {
+            setError(true);
+            return;
+        }
+        if (!selectedFile4) {
+            setError(true);
+            return;
+        }
+        if (!selectedFile5) {
+            setError(true);
+            return;
+        }
+        if (!selectedFile6) {
+            setError(true);
+            return;
+        }
         navigate('/terms_acceptance_professional');
     };
 
 
     const handleFileChange2 = (event) => {
         setSelectedFile2(event.target.files[0]);
+        setError(false);
     };
 
     const handleFileChange3 = (event) => {
         setSelectedFile3(event.target.files[0]);
+        setError(false);
     };
 
     const handleFileChange4 = (event) => {
         setSelectedFile4(event.target.files[0]);
+        setError(false);
     };
 
     const handleFileChange5 = (event) => {
         setSelectedFile5(event.target.files[0]);
+        setError(false);
     };
 
     const handleFileChange6 = (event) => {
         setSelectedFile6(event.target.files[0]);
+        setError(false);
     };
 
     const handleFileChange7 = (event) => {
@@ -100,7 +131,7 @@ export default function OtherInfoProfessional() {
                     <div style={{fontSize: '20px', fontWeight: 'bold', marginTop: '20px'}}>Εκπαίδευση και Πιστοποιήσεις</div>
 
                     <Box sx={{ marginTop: '20px' }}>
-                        <FormLabel component="legend" style={{ fontSize: '18px', color: 'black' }}>Επίπεδο Εκπαίδευσης</FormLabel>
+                        <FormLabel component="legend" style={{ fontSize: '18px', color: 'black' }}>Επίπεδο Εκπαίδευσης *</FormLabel>
                         <div style={{ display: 'flex', flexDirection: 'row', gap: '20px' }}>
                             <FormControl fullWidth style={{ maxWidth: '300px' }}>
                                 <InputLabel id="demo-simple-select-label" style={{ color: 'black' }}>Επιλέξτε</InputLabel>
@@ -110,6 +141,17 @@ export default function OtherInfoProfessional() {
                                     value={educationLevel}
                                     label=""
                                     onChange={handleChangeEducationLevel}
+                                    sx={{
+                                        '& .MuiOutlinedInput-notchedOutline': {
+                                            borderColor: error ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                                        },
+                                        '&:hover .MuiOutlinedInput-notchedOutline': {
+                                            borderColor: error ? 'red' : 'black',
+                                        },
+                                        '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                            borderColor: error ? 'red' : '#1976d2',
+                                        },
+                                    }}
                                 >
                                     <MenuItem value={10}>Δευτεροβάθμια Επαγγελματική Εκπαίδευση</MenuItem>
                                     <MenuItem value={20}>Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
@@ -118,6 +160,9 @@ export default function OtherInfoProfessional() {
                                     <MenuItem value={50}>Διαδικτυακή Εκπαίδευση</MenuItem>
                                 </Select>
                             </FormControl>
+                            {error && (
+                            <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επιλέξτε το επίπεδο εκπαίδευσης</div>
+                            )}
                             <div style={{
                                 backgroundColor: '#ffc4c4',
                                 border: '1px solid #ff3d3d',
@@ -159,7 +204,17 @@ export default function OtherInfoProfessional() {
                         onChange={handleFileChange1}
                         style={{ marginTop: '10px', display: 'block' }}
                         required
-                        
+                        sx={{
+                            '& .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile1 ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                            },
+                            '&:hover .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile1 ? 'red' : 'black',
+                            },
+                            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile1 ? 'red' : '#1976d2',
+                            },
+                        }}
                     /> 
                     
                     {selectedFile1 && (
@@ -168,9 +223,9 @@ export default function OtherInfoProfessional() {
                         </div>
                     )}  <br/>
 
-                    {/* {error && !selectedFile1 && (
+                    {error && !selectedFile1 && (
                         <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το δικαιολογητικό εκπαίδευσης σας</div>
-                    )} */}
+                    )}
 
                     <FormControl style={{marginTop: '20px'}}>
                         <FormLabel id="demo-radio-buttons-group-label" style={{fontSize: '18px', color: 'black'}}>Πιστοποίηση σε Πρώτες Βοήθειες</FormLabel>
@@ -190,6 +245,18 @@ export default function OtherInfoProfessional() {
                         onChange={handleFileChange2}
                         //inputProps={{ accept: '.pdf, .doc, .docx, .jpg, .png' }}
                         style={{ marginTop: '10px', display: 'block' }}
+                        required
+                        sx={{
+                            '& .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile2 ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                            },
+                            '&:hover .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile2 ? 'red' : 'black',
+                            },
+                            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile2 ? 'red' : '#1976d2',
+                            },
+                        }}
                         
                     /> 
                     
@@ -199,13 +266,29 @@ export default function OtherInfoProfessional() {
                         </div>
                     )}  <br/>
 
+                    {error && !selectedFile2 && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το πιστοποιητικό πρώτων βοηθειών σας</div>
+                    )}
+
                     <div style={{fontSize: '20px', fontWeight: 'bold', marginTop: '20px'}}>Πιστοποιητικά Υγείας</div>
 
-                    <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Πιστοποιητικό Υγείας - Παθολόγος/Γενικός Ιατρός*</FormLabel>
+                    <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Πιστοποιητικό Υγείας - Παθολόγος/Γενικός Ιατρός *</FormLabel>
                     <TextField
                         type="file"
                         onChange={handleFileChange3}
                         style={{ marginTop: '10px', display: 'block' }}
+                        required
+                        sx={{
+                            '& .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile3 ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                            },
+                            '&:hover .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile3 ? 'red' : 'black',
+                            },
+                            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile3 ? 'red' : '#1976d2',
+                            },
+                        }}
                     /> 
 
                     {selectedFile3 && (
@@ -214,11 +297,27 @@ export default function OtherInfoProfessional() {
                         </div>
                     )}  <br/>
 
-                    <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Πιστοποιητικό Υγείας - Δερματολόγος</FormLabel>
+                    {error && !selectedFile3 && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το πιστοποιητικό σας από Παθολόγο/Γενικό Ιατρό</div>
+                    )}
+
+                    <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Πιστοποιητικό Υγείας - Δερματολόγος *</FormLabel>
                     <TextField
                         type="file"
                         onChange={handleFileChange4}
                         style={{ marginTop: '10px', display: 'block' }}
+                        required
+                        sx={{
+                            '& .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile4 ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                            },
+                            '&:hover .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile4 ? 'red' : 'black',
+                            },
+                            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile4 ? 'red' : '#1976d2',
+                            },
+                        }}
                     /> 
 
                     {selectedFile4 && (
@@ -227,11 +326,27 @@ export default function OtherInfoProfessional() {
                         </div>
                     )}  <br/>
 
+                    {error && !selectedFile4 && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το πιστοποιητικό σας από Δερματολόγο</div>
+                    )}
+
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Πιστοποιητικό Υγείας - Ψυχικής Υγείας *</FormLabel>
                     <TextField
                         type="file"
                         onChange={handleFileChange5}
                         style={{ marginTop: '10px', display: 'block' }}
+                        required
+                        sx={{
+                            '& .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile5 ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                            },
+                            '&:hover .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile5 ? 'red' : 'black',
+                            },
+                            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile5 ? 'red' : '#1976d2',
+                            },
+                        }}
                     /> 
 
                     {selectedFile5 && (
@@ -240,13 +355,29 @@ export default function OtherInfoProfessional() {
                         </div>
                     )}  <br/>
 
+                    {error && !selectedFile5 && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το πιστοποιητικό σας Ψυχικής Υγείας</div>
+                    )}
+
                     <div style={{fontSize: '20px', fontWeight: 'bold', marginTop: '20px'}}>Άλλα Πιστοποιητικά και Υπεύθυνη Δήλωση</div>
 
-                    <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Απόσπασμα ποινικού μητρώου γενικής χρήσης (διευκρίνηση: τελευταίου τριμήνου)*</FormLabel>
+                    <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Απόσπασμα ποινικού μητρώου γενικής χρήσης (διευκρίνηση: τελευταίου τριμήνου) *</FormLabel>
                     <TextField
                         type="file"
                         onChange={handleFileChange6}
                         style={{ marginTop: '10px', display: 'block' }}
+                        required
+                        sx={{
+                            '& .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile6 ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                            },
+                            '&:hover .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile6 ? 'red' : 'black',
+                            },
+                            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                borderColor: error && !selectedFile6 ? 'red' : '#1976d2',
+                            },
+                        }}
                     /> 
 
                     {selectedFile6 && (
@@ -254,6 +385,10 @@ export default function OtherInfoProfessional() {
                             Επιλεγμένο αρχείο: {selectedFile6.name}
                         </div>
                     )}  <br/>
+                    
+                    {error && !selectedFile6 && (
+                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το απόσπασμα ποινικού μητρώου γενικής χρήσης σας</div>
+                    )}
 
                     <div style={{fontSize: '20px', fontWeight: 'bold', marginTop: '20px'}}>Επιπλέον Στοιχεία για Αλλοδαπούς</div>
 
