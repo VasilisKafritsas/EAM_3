@@ -20,10 +20,14 @@ import SearchResults from './component/SearchResults/SearchResults';
 import BasicInfoProfessional from './component/BasicInfoProfessional/BasicInfoProfessional';
 import OtherInfoProfessional from './component/OtherInfoProfessional/OtherInfoProfessional';
 import TermsAcceptanceProfessional from './component/TermsAcceptanceProfessional/TermsAcceptanceProfessional';
+import AdProfessional from './component/AdProfessional/AdProfessional';
+import BasicInfoGuardian from './component/BasicInfoGuardian/BasicInfoGuardian';
 import Contracts from './component/Contracts/Contracts';
 import ContractSignatures from './component/ContractSignatures/ContractSignatures';
 import Payments from './component/Payments/Payments';
 import Chats from './component/Chats/Chats';
+
+
 
 function App() {
   
@@ -50,6 +54,8 @@ function App() {
           <Route path="basic_info_professional" element={<BasicInfoProfessional/>} />
           <Route path="other_info_professional" element={<OtherInfoProfessional/>}/>
           <Route path="terms_acceptance_professional" element={<TermsAcceptanceProfessional/>}/>
+          <Route path="ad_professional" element={<AdProfessional/>}/>
+          <Route path="basic_info_guardian" element={<BasicInfoGuardian/>} />
           <Route path="contracts" element={<Contracts/>} />
           <Route path="contract_signature" element={<ContractSignatures/>} />
           <Route path="payments" element={<Payments/>} />
