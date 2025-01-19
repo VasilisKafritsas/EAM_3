@@ -25,19 +25,19 @@ export default function Payments() {
                         <div style={{ display: 'flex', flexDirection: 'column'}}>Mairy Bains</div> 
                     </button>
 
-                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}} onClick={''}>
+                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}}>
                         <div style={{ display: 'flex', flexDirection: 'column'}}>Θάλεια Τοφάλη</div> 
                     </button>
 
-                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}} onClick={''}>
+                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}}>
                         <div style={{ display: 'flex', flexDirection: 'column'}}>Αφροδίτη Καπετανάκη</div> 
                     </button>
 
-                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}} onClick={''}>
+                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}}>
                         <div style={{ display: 'flex', flexDirection: 'column'}}>Σωτήρης Γκούλιας</div> 
                     </button>
 
-                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}} onClick={''}>
+                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}}>
                         <div style={{ display: 'flex', flexDirection: 'column'}}>Αναστασία Μαυρίκου</div> 
                     </button>
                     

@@ -1,22 +1,24 @@
 import './ProfileGuardian.css';
-import React, { useState } from 'react';
+import React from 'react';
 // import { FIREBASE_AUTH , FIREBASE_DB} from '../../config/firebase';
 // import { onAuthStateChanged, signOut } from 'firebase/auth';
 // import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
 import { useNavigate } from 'react-router-dom';
 import Header from '../Header/Header';
 import BlueBox from "../../BlueBox";
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import image from './image.png';
 
 export default function ProfileGuardian() {
-    const [image, setImage] = useState(null);
+    // const [image, setImage] = useState(null);
 
-    const handleImageUpload = (event) => {
-        const file = event.target.files[0];
-        if (file) {
-            const imageUrl = URL.createObjectURL(file);
-            setImage(imageUrl);
-        }
-    };
+    // const handleImageUpload = (event) => {
+    //     const file = event.target.files[0];
+    //     if (file) {
+    //         const imageUrl = URL.createObjectURL(file);
+    //         setImage(imageUrl);
+    //     }
+    // };
 
     const navigate = useNavigate();
 
@@ -146,26 +148,58 @@ export default function ProfileGuardian() {
                             Upload Image
                         </button>
                     </label> */}
-                    <div style={{fontSize: '24px', fontWeight: 'bold'}}>Προφίλ</div>
-                    {image && (
-                        <div style={{ marginTop: '20px' }}>
-                            <img
-                                src={image}
-                                alt="Uploaded"
-                                style={{
-                                    width: '300px',
-                                    height: '300px',
-                                    border: '1px solid #ccc',
-                                    borderRadius: '10px',
-                                }}
-                            />
+                    <div style={{fontSize: '24px', fontWeight: 'bold', textAlign: 'left', marginLeft: '40px', marginTop: '24px'}}>Προφίλ</div>
+                    
+                    <div style={{display: 'flex', flexDirection: 'row'}}>
+                        <div>
+                            <div style={{border: '1px solid black', width: '350px', height: 'auto', borderRadius: '10px', marginLeft: '40px', textAlign: 'center', marginTop: '20px'}}>
+
+                                <AccountCircleIcon style={{fontSize: '70px', marginTop: '20px'}}/>
+
+                                <div style={{fontSize: '24px', fontWeight: 'bold', marginTop: '10px', textDecoration: 'underline'}}>Προσωπικά Στοιχεία</div>
+                                <div style={{fontSize: '18px', marginTop: '10px'}}>Κατερίνα Αργυράκου</div>
+                                <div style={{fontSize: '18px'}}>16/02/1983</div>
+                                <div style={{fontSize: '18px'}}>ΑΜ442831</div>
+
+                                <div style={{fontSize: '24px', fontWeight: 'bold', marginTop: '20px', textDecoration: 'underline'}}>Στοιχεία Επικοινωνίας</div>
+                                <div style={{fontSize: '18px', marginTop: '10px'}}>Τάκη Καρυπαύλου 6, Δήμος Ναυπλιέων</div>
+                                <div style={{fontSize: '18px'}}>Ναύπλιο, 21100</div>
+                                <div style={{fontSize: '18px'}}>6972532945 - 2752073205</div>
+                                <div style={{fontSize: '18px'}}>katerina_arg@yahoo.gr</div>
+
+                                <div style={{fontSize: '24px', fontWeight: 'bold', marginTop: '20px', textDecoration: 'underline'}}>Στοιχεία Παιδιού</div>
+                                <div style={{fontSize: '18px', marginTop: '10px'}}>23012400892</div>
+                                <div style={{fontSize: '18px'}}>23/01/2024</div>
+                                <div style={{fontSize: '18px', marginBottom: '20px'}}>Μητέρα</div>
+                            </div>
+
+                            <button className="SearchProfessionalButton" style={{marginLeft: '40px', marginTop: '20px'}}>Επεξεργασία Προφίλ</button>
                         </div>
-                    )}
-                    <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImageUpload}
-                    />
+                        {/* {image && (
+                            <div style={{ marginTop: '20px' }}>
+                                <img
+                                    src={image}
+                                    alt="Uploaded"
+                                    style={{
+                                        width: '300px',
+                                        height: '300px',
+                                        border: '1px solid #ccc',
+                                        borderRadius: '10px',
+                                        marginLeft: '20px',
+                                    }}
+                                />
+                            </div>
+                        )}
+                        <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageUpload}
+                        /> */}
+                        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                            <img src={image} alt="alt" style={{width: '350px', height: '400px', border: '1px solid black', borderRadius: '10px', marginLeft: '20px', marginTop: '20px'}}/>
+                            <button className="SearchProfessionalButton" style={{marginTop: '20px'}}>Αλλαγή Εικόνας</button>
+                        </div>
+                    </div>
 
                     <button
                         className="backbutton"
@@ -177,7 +211,8 @@ export default function ProfileGuardian() {
                             fontSize: '20px',
                             boxShadow: '2px 2px 5px rgba(0, 0, 0, 0.5)',
                             cursor: 'pointer',
-                            marginTop: '20px',
+                            marginTop: '40px',
+                            marginLeft: '40px',
                             marginBottom: '30px',}}
                         onClick={handleClickBack}
                     >
@@ -185,7 +220,7 @@ export default function ProfileGuardian() {
                     </button>
                 </div>
 
-                <div style={{display: 'flex', flexDirection: 'column'}}>
+                <div style={{display: 'flex', flexDirection: 'column', marginLeft: '20px', marginTop: '70px'}}>
                     <button
                             className="profilebutton"
                             onClick={handleClickChats}
@@ -206,7 +241,6 @@ export default function ProfileGuardian() {
                     </button>
                     <button
                             className="profilebutton"
-                            onClick={''}
                         >
                             Αγγελίες
                     </button>

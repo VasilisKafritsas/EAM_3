@@ -1,6 +1,7 @@
 import Header from "../Header/Header"
 import Box from '../../BlueBox';
 import { useNavigate } from 'react-router-dom';
+import { useState } from "react";
 
 export default function TermsAcceptanceProfessional () {
     const navigate = useNavigate();
@@ -8,8 +9,17 @@ export default function TermsAcceptanceProfessional () {
     function handleClickBack() {
         navigate('/other_info_professional');
     }
+
+    const [isChecked, setIsChecked] = useState(false);
+    const [error, setError] = useState(false);
+
     function handleClick() {
-        navigate('/ad_professional');
+        if (!isChecked) {
+            setError(true);
+        } else {
+            setError(false);
+            navigate('/ad_professional');
+        }
     }
 
     return (
@@ -57,10 +67,18 @@ export default function TermsAcceptanceProfessional () {
                                 type="checkbox"
                                 id="accept"
                                 name="accept"
+                                checked={isChecked}
+                                onChange={(e) => setIsChecked(e.target.checked)}
                             />
                             <label htmlFor="accept" style={{ marginLeft: '8px' }}>Αποδοχή</label>
                         </div>
                     </div>
+
+                    {error && (
+                        <div style={{ color: 'red', marginTop: '8px', textAlign: 'left' }}>
+                            Παρακαλώ αποδεχθείτε τους όρους.
+                        </div>
+                    )}
 
                     <div style={{ gap: '10px', marginTop: '20px', textAlign: 'left' }}>
                         <button

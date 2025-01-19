@@ -133,51 +133,51 @@ export default function OtherInfoProfessional() {
                     <Box sx={{ marginTop: '20px' }}>
                         <FormLabel component="legend" style={{ fontSize: '18px', color: 'black' }}>Επίπεδο Εκπαίδευσης *</FormLabel>
                         <div style={{ display: 'flex', flexDirection: 'row', gap: '20px' }}>
-                            <FormControl fullWidth style={{ maxWidth: '300px' }}>
-                                <InputLabel id="demo-simple-select-label" style={{ color: 'black' }}>Επιλέξτε</InputLabel>
-                                <Select
-                                    labelId="demo-simple-select-label"
-                                    id="demo-simple-select"
-                                    value={educationLevel}
-                                    label=""
-                                    onChange={handleChangeEducationLevel}
-                                    sx={{
-                                        '& .MuiOutlinedInput-notchedOutline': {
-                                            borderColor: error ? 'red' : 'rgba(0, 0, 0, 0.23)',
-                                        },
-                                        '&:hover .MuiOutlinedInput-notchedOutline': {
-                                            borderColor: error ? 'red' : 'black',
-                                        },
-                                        '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                            borderColor: error ? 'red' : '#1976d2',
-                                        },
-                                    }}
-                                >
-                                    <MenuItem value={10}>Δευτεροβάθμια Επαγγελματική Εκπαίδευση</MenuItem>
-                                    <MenuItem value={20}>Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
-                                    <MenuItem value={30}>Ανώτατη Εκπαίδευση</MenuItem>
-                                    <MenuItem value={40}>Μεταδευτεροβάθμια Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
-                                    <MenuItem value={50}>Διαδικτυακή Εκπαίδευση</MenuItem>
-                                </Select>
-                            </FormControl>
-                            {error && (
-                            <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επιλέξτε το επίπεδο εκπαίδευσης</div>
-                            )}
+                            <div>
+                                <FormControl fullWidth style={{ maxWidth: '300px', minWidth: '300px' }}>
+                                    <InputLabel id="demo-simple-select-label" style={{ color: 'black' }}>Επιλέξτε</InputLabel>
+                                    <Select
+                                        labelId="demo-simple-select-label"
+                                        id="demo-simple-select"
+                                        value={educationLevel}
+                                        label=""
+                                        onChange={handleChangeEducationLevel}
+                                        sx={{
+                                            '& .MuiOutlinedInput-notchedOutline': {
+                                                borderColor: error && !educationLevel ? 'red' : 'rgba(0, 0, 0, 0.23)',
+                                            },
+                                            '&:hover .MuiOutlinedInput-notchedOutline': {
+                                                borderColor: error && !educationLevel ? 'red' : 'black',
+                                            },
+                                            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                                borderColor: error && !educationLevel ? 'red' : '#1976d2',
+                                            },
+                                        }}
+                                    >
+                                        <MenuItem value={10}>Δευτεροβάθμια Επαγγελματική Εκπαίδευση</MenuItem>
+                                        <MenuItem value={20}>Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
+                                        <MenuItem value={30}>Ανώτατη Εκπαίδευση</MenuItem>
+                                        <MenuItem value={40}>Μεταδευτεροβάθμια Επαγγελματική Εκπαίδευση/Κατάρτηση</MenuItem>
+                                        <MenuItem value={50}>Διαδικτυακή Εκπαίδευση</MenuItem>
+                                    </Select>
+                                </FormControl>
+                                {error && !educationLevel && (
+                                    <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επιλέξτε το επίπεδο εκπαίδευσης</div>
+                                )}
+                            </div>
                             <div style={{
                                 backgroundColor: '#ffc4c4',
                                 border: '1px solid #ff3d3d',
                                 borderRadius: '8px',
                                 padding: '10px',
-                                maxWidth: '1000px',
+                                maxWidth: '600px',
                                 fontSize: '14px',
                                 textAlign: 'left'
                             }}>
                                 Αν δεν ανήκετε στις παραπάνω ειδικότητες πρέπει να παρακολουθήσετε το 
-                                <a href="https://howto.gov.gr/login/?wantsurl=/course/view.php?id=59"> Διαδικτυακό Μάθημα Επαγγελματιών Νταντάδων</a><br />
-                                και αφού το ολοκληρώσετε με επιτυχία να επιστρέψετε στην εφαρμογή και στο
-                                <div style={{ fontWeight: 'bold' }}>Επίπεδο Εκπαίδευσης</div>
-                                να επιλέξετε
-                                <div style={{ fontWeight: 'bold' }}>Διαδικτυακή Εκπαίδευση</div>
+                                <a href="https://howto.gov.gr/login/?wantsurl=/course/view.php?id=59"> Διαδικτυακό Μάθημα Επαγγελματιών Νταντάδων </a>
+                                και αφού το ολοκληρώσετε με επιτυχία να επιστρέψετε στην εφαρμογή και στο <b>Επίπεδο Εκπαίδευσης </b>
+                                να επιλέξετε <b>Διαδικτυακή Εκπαίδευση</b>
                             </div>
                         </div>
                     </Box>
@@ -224,7 +224,7 @@ export default function OtherInfoProfessional() {
                     )}  <br/>
 
                     {error && !selectedFile1 && (
-                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το δικαιολογητικό εκπαίδευσης σας</div>
+                        <div style={{ color: 'red'}}>Παρακαλώ επισυνάψτε το δικαιολογητικό εκπαίδευσης σας</div>
                     )}
 
                     <FormControl style={{marginTop: '20px'}}>
@@ -267,7 +267,7 @@ export default function OtherInfoProfessional() {
                     )}  <br/>
 
                     {error && !selectedFile2 && (
-                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το πιστοποιητικό πρώτων βοηθειών σας</div>
+                        <div style={{ color: 'red'}}>Παρακαλώ επισυνάψτε το πιστοποιητικό πρώτων βοηθειών σας</div>
                     )}
 
                     <div style={{fontSize: '20px', fontWeight: 'bold', marginTop: '20px'}}>Πιστοποιητικά Υγείας</div>
@@ -298,7 +298,7 @@ export default function OtherInfoProfessional() {
                     )}  <br/>
 
                     {error && !selectedFile3 && (
-                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το πιστοποιητικό σας από Παθολόγο/Γενικό Ιατρό</div>
+                        <div style={{ color: 'red'}}>Παρακαλώ επισυνάψτε το πιστοποιητικό σας από Παθολόγο/Γενικό Ιατρό</div>
                     )}
 
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Πιστοποιητικό Υγείας - Δερματολόγος *</FormLabel>
@@ -327,7 +327,7 @@ export default function OtherInfoProfessional() {
                     )}  <br/>
 
                     {error && !selectedFile4 && (
-                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το πιστοποιητικό σας από Δερματολόγο</div>
+                        <div style={{ color: 'red'}}>Παρακαλώ επισυνάψτε το πιστοποιητικό σας από Δερματολόγο</div>
                     )}
 
                     <FormLabel component="legend" style={{fontSize: '18px', color: 'black', marginTop: '20px'}}>Πιστοποιητικό Υγείας - Ψυχικής Υγείας *</FormLabel>
@@ -356,7 +356,7 @@ export default function OtherInfoProfessional() {
                     )}  <br/>
 
                     {error && !selectedFile5 && (
-                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το πιστοποιητικό σας Ψυχικής Υγείας</div>
+                        <div style={{ color: 'red'}}>Παρακαλώ επισυνάψτε το πιστοποιητικό σας Ψυχικής Υγείας</div>
                     )}
 
                     <div style={{fontSize: '20px', fontWeight: 'bold', marginTop: '20px'}}>Άλλα Πιστοποιητικά και Υπεύθυνη Δήλωση</div>
@@ -387,7 +387,7 @@ export default function OtherInfoProfessional() {
                     )}  <br/>
                     
                     {error && !selectedFile6 && (
-                        <div style={{ color: 'red', marginTop: '8px' }}>Παρακαλώ επισυνάψτε το απόσπασμα ποινικού μητρώου γενικής χρήσης σας</div>
+                        <div style={{ color: 'red'}}>Παρακαλώ επισυνάψτε το απόσπασμα ποινικού μητρώου γενικής χρήσης σας</div>
                     )}
 
                     <div style={{fontSize: '20px', fontWeight: 'bold', marginTop: '20px'}}>Επιπλέον Στοιχεία για Αλλοδαπούς</div>
