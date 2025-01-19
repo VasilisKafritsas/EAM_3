@@ -9,8 +9,8 @@ export default function Payments() {
         navigate('/profile_guardian');
     }
 
-    function handleClickOpenContract() {
-        navigate('/contract_signature');
+    function handleClickOpenPayments() {
+        navigate('/open_payments');
     }
 
     return (
@@ -20,10 +20,26 @@ export default function Payments() {
                 <BlueBox/>  
                 <div style={{display: 'flex', flexDirection: 'column'}}> 
                 <div style={{fontSize: '24px', fontWeight: 'bold', textAlign: 'left', marginLeft: '40px', marginTop: '24px', marginBottom: '24px'}}>Πληρωμές</div>
-                    <button className="contract" onClick={handleClickOpenContract}>Θεόδωρος Τρέκκας</button>
-                    <button className="contract">Mairy Bains</button>
-                    <button className="contract">Mairy Bains</button>
-                    <button className="contract">Mairy Bains</button>
+
+                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}} onClick={handleClickOpenPayments}>
+                        <div style={{ display: 'flex', flexDirection: 'column'}}>Mairy Bains</div> 
+                    </button>
+
+                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}} onClick={''}>
+                        <div style={{ display: 'flex', flexDirection: 'column'}}>Θάλεια Τοφάλη</div> 
+                    </button>
+
+                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}} onClick={''}>
+                        <div style={{ display: 'flex', flexDirection: 'column'}}>Αφροδίτη Καπετανάκη</div> 
+                    </button>
+
+                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}} onClick={''}>
+                        <div style={{ display: 'flex', flexDirection: 'column'}}>Σωτήρης Γκούλιας</div> 
+                    </button>
+
+                    <button className="contract" style={{textAlign: 'left', display: 'flex', alignItems: 'center'}} onClick={''}>
+                        <div style={{ display: 'flex', flexDirection: 'column'}}>Αναστασία Μαυρίκου</div> 
+                    </button>
                     
                     <button
                         className="backbutton"

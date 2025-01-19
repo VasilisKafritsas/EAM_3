@@ -9,8 +9,8 @@ export default function Chats() {
         navigate('/profile_guardian');
     }
 
-    function handleClickOpenContract() {
-        navigate('/contract_signature');
+    function handleClickOpenChat() {
+        navigate('/open_chat');
     }
 
     return (
@@ -20,7 +20,7 @@ export default function Chats() {
                 <BlueBox/>  
                 <div style={{display: 'flex', flexDirection: 'column'}}> 
                 <div style={{fontSize: '24px', fontWeight: 'bold', textAlign: 'left', marginLeft: '40px', marginTop: '24px', marginBottom: '24px'}}>Συνομιλίες</div>
-                    <button className="contract" style={{textAlign: 'left', fontWeight: 'bold', display: 'flex', alignItems: 'center'}} onClick={handleClickOpenContract}>
+                    <button className="contract" style={{textAlign: 'left', fontWeight: 'bold', display: 'flex', alignItems: 'center'}}>
                         <div style={{ display: 'flex', flexDirection: 'column'}}>
                                 Θεόδωρος Τρέκκας
                                 <div style={{ fontSize: '14px', marginTop: '8px', fontWeight: 'bold' }}>Ενδιαφέρομαι</div>
@@ -39,7 +39,7 @@ export default function Chats() {
                                 1
                             </div>
                     </button>
-                    <button className="contract" style={{textAlign: 'left', fontWeight: 'bold', display: 'flex', alignItems: 'center'}} onClick={handleClickOpenContract}>
+                    <button className="contract" style={{textAlign: 'left', fontWeight: 'bold', display: 'flex', alignItems: 'center'}} onClick={handleClickOpenChat}>
                         <div style={{ display: 'flex', flexDirection: 'column'}}>
                                 Mairy Bains
                                 <div style={{ fontSize: '14px', marginTop: '8px', fontWeight: 'bold' }}>Thank you very much dear, I wi...</div>
@@ -54,9 +54,9 @@ export default function Chats() {
                                 justifyContent: 'center',
                                 alignItems: 'center',
                                 marginLeft: '85px'
-                            }}>
+                                }}>
                                 1
-                            </div>
+                        </div>
                     </button>
                     <button className="contract" style={{textAlign: 'left'}}>
                         Θάλεια Τοφάλη

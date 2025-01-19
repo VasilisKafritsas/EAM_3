@@ -76,7 +76,7 @@ export default function Contracts() {
                                 marginBottom: '30px',}}
                             onClick={handleClickBack}
                             >
-                                Αποδοχή
+                                Υπογραφή
                             </button>
                         </div>
                     </div>

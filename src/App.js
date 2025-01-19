@@ -25,7 +25,10 @@ import BasicInfoGuardian from './component/BasicInfoGuardian/BasicInfoGuardian';
 import Contracts from './component/Contracts/Contracts';
 import ContractSignatures from './component/ContractSignatures/ContractSignatures';
 import Payments from './component/Payments/Payments';
+import OpenPayments from './component/OpenPayments/OpenPayments';
 import Chats from './component/Chats/Chats';
+import OpenChat from './component/OpenChat/OpenChat';
+import Reviews from './component/Reviews/Reviews';
 
 
 
@@ -59,7 +62,10 @@ function App() {
           <Route path="contracts" element={<Contracts/>} />
           <Route path="contract_signature" element={<ContractSignatures/>} />
           <Route path="payments" element={<Payments/>} />
+          <Route path="open_payments" element={<OpenPayments/>} />
           <Route path="chats" element={<Chats/>} />
+          <Route path="open_chat" element={<OpenChat/>} />
+          <Route path="reviews" element={<Reviews/>} />
         </Routes>
       </BrowserRouter>
     </div>

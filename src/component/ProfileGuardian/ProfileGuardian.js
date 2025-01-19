@@ -35,6 +35,10 @@ export default function ProfileGuardian() {
     function handleClickChats() {
         navigate('/chats');
     }
+
+    function handleClickReviews() {
+        navigate('/reviews');
+    }
     // const [email, setEmail] = useState(null);
     // const [userId, setUserId] = useState(null); // Store the user ID
     // const [loading, setLoading] = useState(true);
@@ -208,7 +212,7 @@ export default function ProfileGuardian() {
                     </button>
                     <button
                             className="profilebutton"
-                            onClick={''}
+                            onClick={handleClickReviews}
                         >
                             Αξιολογήσεις
                     </button>
