@@ -28,7 +28,7 @@ export default function Login() {
         try {
             const userCredential = await signInWithEmailAndPassword(FIREBASE_AUTH, email, password);
             console.log("User logged in:", userCredential.user);
-            navigate('/profile'); // Navigate to the courses page after successful login
+            navigate('/profile_guardian'); // Navigate to the courses page after successful login
         } catch (error) {
             setError(error.message); // Display the error message
         } finally {
@@ -39,7 +39,7 @@ export default function Login() {
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(FIREBASE_AUTH, (currentUser) => {
             if (currentUser) {
-                navigate('/profile'); // Navigate to /courses if already logged in
+                navigate('/profile_guardian'); // Navigate to /courses if already logged in
             }
         });
 

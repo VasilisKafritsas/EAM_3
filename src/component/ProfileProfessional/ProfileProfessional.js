@@ -4,6 +4,8 @@ import Header from '../Header/Header';
 import BlueBox from "../../BlueBox";
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import image from './image.png';
+import { signOut } from 'firebase/auth';
+import { FIREBASE_AUTH } from '../../config/firebase';
 
 export default function ProfileProfessional() {
     // const [image, setImage] = useState(null);
@@ -37,6 +39,15 @@ export default function ProfileProfessional() {
     function handleClickReviews() {
         navigate('/reviews');
     }
+
+    const handleLogout = async () => {
+            try {
+                await signOut(FIREBASE_AUTH);
+                navigate('/');
+            } catch (error) {
+                console.error('Error logging out:', error);
+            }
+        };
     // const [email, setEmail] = useState(null);
     // const [userId, setUserId] = useState(null); // Store the user ID
     // const [loading, setLoading] = useState(true);
@@ -148,25 +159,27 @@ export default function ProfileProfessional() {
                     
                     <div style={{display: 'flex', flexDirection: 'row'}}>
                         <div>
-                            <div style={{border: '1px solid black', width: '350px', height: 'auto', borderRadius: '10px', marginLeft: '40px', textAlign: 'center', marginTop: '20px'}}>
+                            <div style={{border: '1px solid black', width: '350px', height: 'auto', borderRadius: '10px', marginLeft: '40px', textAlign: 'center', marginTop: '20px', padding: '20px'}}>
 
                                 <AccountCircleIcon style={{fontSize: '70px', marginTop: '20px'}}/>
 
                                 <div style={{fontSize: '24px', fontWeight: 'bold', marginTop: '10px', textDecoration: 'underline'}}>Προσωπικά Στοιχεία</div>
-                                <div style={{fontSize: '18px', marginTop: '10px'}}>Κατερίνα Αργυράκου</div>
-                                <div style={{fontSize: '18px'}}>16/02/1983</div>
-                                <div style={{fontSize: '18px'}}>ΑΜ442831</div>
+                                <div style={{fontSize: '18px', marginTop: '10px'}}>113202402</div>
+                                <div style={{fontSize: '18px'}}>Κορίνα Σταθοπούλου</div>
+                                <div style={{fontSize: '18px'}}>22/11/2002</div>
+                                <div style={{fontSize: '18px'}}>ΕΑ483205</div>
+                                <div style={{fontSize: '18px'}}>Ανύπαντρη, 0 παιδιά</div>
 
                                 <div style={{fontSize: '24px', fontWeight: 'bold', marginTop: '20px', textDecoration: 'underline'}}>Στοιχεία Επικοινωνίας</div>
-                                <div style={{fontSize: '18px', marginTop: '10px'}}>Τάκη Καρυπαύλου 6, Δήμος Ναυπλιέων</div>
-                                <div style={{fontSize: '18px'}}>Ναύπλιο, 21100</div>
-                                <div style={{fontSize: '18px'}}>6972532945 - 2752073205</div>
-                                <div style={{fontSize: '18px'}}>katerina_arg@yahoo.gr</div>
+                                <div style={{fontSize: '18px', marginTop: '10px'}}>Στρατηγού Μακρυγιάννη 4</div>
+                                <div style={{fontSize: '18px'}}>Δήμος Αγίου Δημητρίου</div>
+                                <div style={{fontSize: '18px'}}>ΔΟΥ Αγίου Δημητρίου</div>
+                                <div style={{fontSize: '18px'}}>Αθήνα, 17342</div>
+                                <div style={{fontSize: '18px'}}>6937896442 - 2109960000</div>
+                                <div style={{fontSize: '18px'}}>korstath@yahoo.gr</div>
 
-                                <div style={{fontSize: '24px', fontWeight: 'bold', marginTop: '20px', textDecoration: 'underline'}}>Στοιχεία Παιδιού</div>
-                                <div style={{fontSize: '18px', marginTop: '10px'}}>23012400892</div>
-                                <div style={{fontSize: '18px'}}>23/01/2024</div>
-                                <div style={{fontSize: '18px', marginBottom: '20px'}}>Μητέρα</div>
+                                <div style={{fontSize: '24px', fontWeight: 'bold', marginTop: '20px', textDecoration: 'underline'}}>Περιγραφή</div>
+                                <div style={{fontSize: '18px', marginTop: '10px'}}>Μου αρέσει να δουλέυω με παιδιά, γι' αυτό και διάλεξα το τμήμα Παιδαγωγικών. Λατρεύω τη μουσική και την μαγειρική. Γνωρίζω πρώτες βοήθειες και ξέρω να οδηγώ. Μιλάω άπταιστα Αγγλικά και γνωρίζω βασικά Γαλλικά.</div>
                             </div>
 
                             <button className="SearchProfessionalButton" style={{marginLeft: '40px', marginTop: '20px'}}>Επεξεργασία Προφίλ</button>
@@ -248,6 +261,23 @@ export default function ProfileProfessional() {
                     </button>
                 </div>           
 
+                <button
+                    className="backbutton"
+                    style={{
+                        width: '200px',
+                        height: '50px',
+                        borderRadius: '8px',
+                        color: 'white',
+                        fontSize: '20px',
+                        boxShadow: '2px 2px 5px rgba(0, 0, 0, 0.5)',
+                        cursor: 'pointer',
+                        marginTop: '20px',
+                        marginLeft: 'auto',
+                        marginRight: '20px',}}
+                    onClick={handleLogout}
+                >
+                    Αποσύνδεση
+                </button>
                 {/* {email ? <p>Your email: {email}</p> : <p>No user logged in</p>}
                 <button onClick={handleLogout}>Logout</button>
                 <h2>Submit User Data</h2>

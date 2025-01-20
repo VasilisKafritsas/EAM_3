@@ -1,23 +1,33 @@
-# Getting Started with Create React App
+# Εργασία ΕΑΜ 2024 - 2025
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Μέλη ομάδας:
 
-## To start this project:
+Καφρίτσας Βασίλης 1115202100060
+Κόκκαλη Έλλη      1115202100062
+Τσάκωνα Μυρτώ     1115202100188
 
-```
-// TODO: In sample-firebase/src/config/firebase.js replace the following with your app's Firebase project configuration.
-// See: https://firebase.google.com/docs/web/learn-more#config-object
-const firebaseConfig = {
-  // ...
-};
-```
+Στο χρονικό διάστημα που μας δόθηκε καταφέραμε να υλοποιήσουμε πλήρως τις σελίδες:
+Οδηγίες
+Επικοινωνία
+Ανακοινώσεις
+Συχνές ερωτήσεις
+Προδιαγραφές
+Αναζήτηση επαγγελματία
+Βασικά στοιχεία αίτησης κηδεμόνα
+Βασικά στοιχεία αίτησης επαγγελματία
+Λοιπά στοιχεία αίτησης επαγγελματία
+Αγγελία επαγγελματία
+Σύνδεση
 
-### `npm i`
+και μερικώς τις σελίδες:
+Προφίλ
+Συνομιλίες
+Πληρωμές
+Συμφωνητικά
+Αξιολογήσεις
 
-### `npm start`
+## Στοιχεία σύνδεσης:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### mariapap@gmail.com    -> mariapap1
+### katerina_arg@yahoo.gr -> katarg10
+### korstath@yahoo.gr     -> korina02

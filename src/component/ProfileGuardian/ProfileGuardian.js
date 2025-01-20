@@ -1,13 +1,14 @@
 import './ProfileGuardian.css';
 import React from 'react';
-// import { FIREBASE_AUTH , FIREBASE_DB} from '../../config/firebase';
-// import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { FIREBASE_AUTH } from '../../config/firebase';
+import { signOut } from 'firebase/auth';
 // import { collection, addDoc, query, where, getDocs } from 'firebase/firestore';
 import { useNavigate } from 'react-router-dom';
 import Header from '../Header/Header';
 import BlueBox from "../../BlueBox";
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import image from './image.png';
+// import { useState, useEffect } from 'react';
 
 export default function ProfileGuardian() {
     // const [image, setImage] = useState(null);
@@ -44,7 +45,6 @@ export default function ProfileGuardian() {
     // const [email, setEmail] = useState(null);
     // const [userId, setUserId] = useState(null); // Store the user ID
     // const [loading, setLoading] = useState(true);
-    // const navigate = useNavigate();
 
     // const [amka, setAmka] = useState('');
     // const [firstName, setFirstName] = useState('');
@@ -73,14 +73,14 @@ export default function ProfileGuardian() {
     //     }
     // }, [userId]);
 
-    // const handleLogout = async () => {
-    //     try {
-    //         await signOut(FIREBASE_AUTH);
-    //         navigate('/');
-    //     } catch (error) {
-    //         console.error('Error logging out:', error);
-    //     }
-    // };
+    const handleLogout = async () => {
+        try {
+            await signOut(FIREBASE_AUTH);
+            navigate('/');
+        } catch (error) {
+            console.error('Error logging out:', error);
+        }
+    };
 
     // const handleFormSubmit = async (e) => {
     //     e.preventDefault();
@@ -201,23 +201,27 @@ export default function ProfileGuardian() {
                         </div>
                     </div>
 
-                    <button
-                        className="backbutton"
-                        style={{
-                            width: '200px',
-                            height: '50px',
-                            borderRadius: '8px',
-                            color: 'white',
-                            fontSize: '20px',
-                            boxShadow: '2px 2px 5px rgba(0, 0, 0, 0.5)',
-                            cursor: 'pointer',
-                            marginTop: '40px',
-                            marginLeft: '40px',
-                            marginBottom: '30px',}}
-                        onClick={handleClickBack}
-                    >
-                        Πίσω
-                    </button>
+                    <div style={{display: 'flex', flexDirection: 'row'}}>
+                        <button
+                            className="backbutton"
+                            style={{
+                                width: '200px',
+                                height: '50px',
+                                borderRadius: '8px',
+                                color: 'white',
+                                fontSize: '20px',
+                                boxShadow: '2px 2px 5px rgba(0, 0, 0, 0.5)',
+                                cursor: 'pointer',
+                                marginTop: '40px',
+                                marginLeft: '40px',
+                                marginBottom: '30px',}}
+                            onClick={handleClickBack}
+                        >
+                            Πίσω
+                        </button>
+
+                        
+                    </div>
                 </div>
 
                 <div style={{display: 'flex', flexDirection: 'column', marginLeft: '20px', marginTop: '70px'}}>
@@ -250,11 +254,29 @@ export default function ProfileGuardian() {
                         >
                             Αξιολογήσεις
                     </button>
-                </div>           
+                </div>  
 
-                {/* {email ? <p>Your email: {email}</p> : <p>No user logged in</p>}
-                <button onClick={handleLogout}>Logout</button>
-                <h2>Submit User Data</h2>
+                <button
+                    className="backbutton"
+                    style={{
+                        width: '200px',
+                        height: '50px',
+                        borderRadius: '8px',
+                        color: 'white',
+                        fontSize: '20px',
+                        boxShadow: '2px 2px 5px rgba(0, 0, 0, 0.5)',
+                        cursor: 'pointer',
+                        marginTop: '20px',
+                        marginLeft: 'auto',
+                        marginRight: '20px',}}
+                    onClick={handleLogout}
+                >
+                    Αποσύνδεση
+                </button>         
+
+                {/* {email ? <p>Your email: {email}</p> : <p>No user logged in</p>} */}
+                {/* <button onClick={handleLogout}>Αποσύνδεση</button> */}
+                {/* <h2>Submit User Data</h2>
                 <form onSubmit={handleFormSubmit} className="data-form">
                     <div className="form-row">
                         <label>AMKA:</label>
