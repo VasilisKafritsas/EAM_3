@@ -31,3 +31,5 @@
 ### mariapap@gmail.com    -> mariapap1
 ### katerina_arg@yahoo.gr -> katarg10
 ### korstath@yahoo.gr     -> korina02
+
+Χρησιμοποιήσαμε ως βάση τον κώδικα από αυτό το αποθετήριο: https://github.com/kostantinostheo/sample-firebase
