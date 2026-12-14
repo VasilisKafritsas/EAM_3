@@ -261,23 +261,6 @@ export default function ProfileProfessional() {
                     </button>
                 </div>           
 
-                <button
-                    className="backbutton"
-                    style={{
-                        width: '200px',
-                        height: '50px',
-                        borderRadius: '8px',
-                        color: 'white',
-                        fontSize: '20px',
-                        boxShadow: '2px 2px 5px rgba(0, 0, 0, 0.5)',
-                        cursor: 'pointer',
-                        marginTop: '20px',
-                        marginLeft: 'auto',
-                        marginRight: '20px',}}
-                    onClick={handleLogout}
-                >
-                    Αποσύνδεση
-                </button>
                 {/* {email ? <p>Your email: {email}</p> : <p>No user logged in</p>}
                 <button onClick={handleLogout}>Logout</button>
                 <h2>Submit User Data</h2>

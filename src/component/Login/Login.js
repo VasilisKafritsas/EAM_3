@@ -4,7 +4,7 @@ import { onAuthStateChanged, signInWithEmailAndPassword } from 'firebase/auth';
 import { useNavigate } from 'react-router-dom'; // React Router for navigation
 import { FIREBASE_AUTH } from '../../config/firebase';
 import Header from '../Header/Header';
-import { TextField } from '@mui/material';
+import { CircularProgress, TextField } from '@mui/material';
 import Box from '../../BlueBox';
 
 export default function Login() {
@@ -83,8 +83,16 @@ export default function Login() {
                             <button type="button" className='buttonCancel' onClick={handleClickCancel}>
                                 {'Ακύρωση'}
                             </button>
-                            <button type="submit" disabled={loading} className='buttonLogin'>
-                                {loading ? 'Σύνδεση...' : 'Σύνδεση'}
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                aria-busy={loading}
+                                aria-label={loading ? 'Γίνεται σύνδεση' : undefined}
+                                className='buttonLogin'
+                            >
+                                {loading
+                                    ? <CircularProgress size={24} color="inherit" aria-hidden="true" />
+                                    : 'Σύνδεση'}
                             </button>
                         </div>
                     </form>
