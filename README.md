@@ -129,46 +129,27 @@ The application provides dedicated interfaces for the two main user groups, cove
 <!-- PROJECT STRUCTURE -->
 ## Project Structure
 
-The project follows a component-based React architecture.
+The project follows a component-based React architecture, with separate directories for UI components, utilities, configuration, and Firebase services.
 
 ```text
-src/
-├── component/
-│   ├── AdProfessional/
-│   ├── Announcements/
-│   ├── BasicInfoGuardian/
-│   ├── BasicInfoProfessional/
-│   ├── Chats/
-│   ├── Contact/
-│   ├── ContractSignatures/
-│   ├── Contracts/
-│   ├── FAQ_Guardian/
-│   ├── FAQ_Proffessional/
-│   ├── GuardianInstructions/
-│   ├── GuardianSpecifications/
-│   ├── Header/
-│   ├── LandingPage/
-│   ├── Login/
-│   ├── OpenChat/
-│   ├── OpenPayments/
-│   ├── OtherInfoProfessional/
-│   ├── Payments/
-│   ├── ProfessionalInstructions/
-│   ├── ProfessionalSpecifications/
-│   ├── ProfileGuardian/
-│   ├── ProfileProfessional/
-│   ├── Register/
-│   ├── Reviews/
-│   ├── SearchProfessional/
-│   ├── SearchProfessionalPreview/
-│   ├── SearchResults/
-│   └── TermsAcceptanceProfessional/
-├── config/
-│   └── firebase.js
-├── App.js
-├── App.css
-├── index.js
-└── index.css
+ntantades-platform-redesign/
+├── public/                  # Static assets and HTML template
+├── src/
+│   ├── component/           # Page components, styles, and images
+│   ├── config/              # Firebase configuration
+│   ├── Utils/               # Utility functions and shared objects
+│   ├── App.js               # Main application and routing
+│   ├── App.css
+│   └── index.js             # Application entry point
+├── functions/               # Firebase Cloud Functions
+├── dataconnect/             # Firebase Data Connect configuration and schema
+├── dataconnect-generated/   # Generated Data Connect connector
+├── eam_3/                   # Firebase Hosting files
+├── .github/                 # GitHub Actions workflows
+├── firebase.json            # Firebase Hosting configuration
+├── firestore.rules          # Firestore security rules
+├── package.json             # Dependencies and scripts
+└── README.md
 ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
