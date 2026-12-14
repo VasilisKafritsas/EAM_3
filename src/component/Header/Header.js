@@ -1,7 +1,10 @@
 import './Header.css';
+import React, { useEffect, useState } from 'react';
 import gov_logo from './gov_logo.png';
 import {Select, Box, FormControl, InputLabel, MenuItem} from '@mui/material';
 import { useNavigate } from 'react-router-dom';
+import { onAuthStateChanged, signOut } from 'firebase/auth';
+import { FIREBASE_AUTH } from '../../config/firebase';
 
 // const useStyles = makeStyles((theme) => {
 //     return {
@@ -29,9 +32,29 @@ export default function Header() { // this is a test
     // const classes = useStyles();
 
     const navigate = useNavigate();
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [authReady, setAuthReady] = useState(false);
+    const [authError, setAuthError] = useState('');
+
+    useEffect(() => {
+        return onAuthStateChanged(FIREBASE_AUTH, (user) => {
+            setIsAuthenticated(Boolean(user));
+            setAuthReady(true);
+        });
+    }, []);
 
     function handleClickLogin() {
         navigate('/login');
+    }
+
+    async function handleClickLogout() {
+        setAuthError('');
+        try {
+            await signOut(FIREBASE_AUTH);
+            navigate('/');
+        } catch (error) {
+            setAuthError(error.message);
+        }
     }
     function handleClickProfileGuardian() {
         navigate('/profile_guardian');
@@ -121,10 +144,16 @@ export default function Header() { // this is a test
             <button className="headerbutton" onClick={handleClickContact}>
                 Επικοινωνία
             </button>
-            <button className="headerbuttonwithbackground" onClick={handleClickLogin}>
-                Σύνδεση
-            </button>
+            {authReady && (
+                <button
+                    className="headerbuttonwithbackground"
+                    onClick={isAuthenticated ? handleClickLogout : handleClickLogin}
+                >
+                    {isAuthenticated ? 'Αποσύνδεση' : 'Σύνδεση'}
+                </button>
+            )}
         </div>
+        {authError && <div role="alert">{authError}</div>}
         <div style={{backgroundColor: '#0264ab', height: '10px'}}> </div> {/* bottom part*/}
         </div>
     )

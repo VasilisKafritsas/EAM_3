@@ -192,6 +192,17 @@ ntantades-platform-redesign/
 
 **Note:** Firebase configuration is located in `src/config/firebase.js`.
 
+<!-- TEST ACCOUNTS -->
+### Test Accounts
+
+The following demo accounts are provided for testing the application's login functionality. These credentials belong to fictitious accounts and are intended exclusively for demonstration and testing purposes.
+
+| Email | Password |
+|---|---|
+| mariapap@gmail.com | `mariapap1` |
+| katerina_arg@yahoo.gr | `katarg10` |
+| korstath@yahoo.gr | `korina02` |
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- IMPLEMENTATION SCOPE -->
