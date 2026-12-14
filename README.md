@@ -1,35 +1,273 @@
-# Εργασία ΕΑΜ 2024 - 2025
+<a id="readme-top"></a>
 
-## Μέλη ομάδας:
+<h1 align="center">Νταντάδες της Γειτονιάς | Platform Redesign</h1>
 
-### Καφρίτσας Βασίλης 1115202100060
-### Κόκκαλη Έλλη      1115202100062
-### Τσάκωνα Μυρτώ     1115202100188
+<p align="center">
+  A UX/UI redesign and front-end implementation of the Greek government’s “Νταντάδες της Γειτονιάς” platform, developed as part of the 2024–2025 Human-Computer Interaction course at NKUA.
+  <br />
+  <a href="https://github.com/VasilisKafritsas/ntantades-platform-redesign"><strong>Explore the code »</strong></a>
+  <br />
+  <br />
+  <a href="https://ntantades.gov.gr/">Original Government Website</a>
+</p>
 
-Στο χρονικό διάστημα που μας δόθηκε καταφέραμε να υλοποιήσουμε πλήρως τις σελίδες: <br>
-Οδηγίες <br>
-Επικοινωνία <br>
-Ανακοινώσεις <br>
-Συχνές ερωτήσεις <br>
-Προδιαγραφές <br>
-Αναζήτηση επαγγελματία <br>
-Βασικά στοιχεία αίτησης κηδεμόνα <br>
-Βασικά στοιχεία αίτησης επαγγελματία <br>
-Λοιπά στοιχεία αίτησης επαγγελματία <br>
-Αγγελία επαγγελματία <br>
-Σύνδεση <br>
+<!-- TABLE OF CONTENTS -->
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="#design-process">Design Process</a></li>
+        <li><a href="#key-takeaways">Key Takeaways</a></li>
+        <li><a href="#built-with">Built With</a></li>
+      </ul>
+    </li>
+    <li><a href="#application-overview">Application Overview</a></li>
+    <li><a href="#project-structure">Project Structure</a></li>
+    <li><a href="#getting-started">Getting Started</a></li>
+    <li><a href="#implementation-scope">Implementation Scope</a></li>
+    <li><a href="#authors">Authors</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#license">License</a></li>
+  </ol>
+</details>
 
-και μερικώς τις σελίδες: <br>
-Προφίλ <br>
-Συνομιλίες <br>
-Πληρωμές <br>
-Συμφωνητικά <br> 
-Αξιολογήσεις <br>
+<!-- ABOUT THE PROJECT -->
+## About The Project
 
-## Στοιχεία σύνδεσης:
+The **Νταντάδες της Γειτονιάς Platform Redesign** is a university group project developed for the 2024–2025 *Human-Computer Interaction (Επικοινωνία Ανθρώπου-Μηχανής)* course at the National and Kapodistrian University of Athens (NKUA).
 
-### mariapap@gmail.com    -> mariapap1
-### katerina_arg@yahoo.gr -> katarg10
-### korstath@yahoo.gr     -> korina02
+The project focuses on redesigning the Greek government platform [Νταντάδες της Γειτονιάς](https://ntantades.gov.gr/), a service connecting parents and guardians with childcare professionals.
 
-Χρησιμοποιήσαμε ως βάση τον κώδικα από αυτό το αποθετήριο: https://github.com/kostantinostheo/sample-firebase
+The objective was to improve the original platform's usability, navigation, and overall user experience by identifying usability issues and designing a more accessible, user-oriented interface.
+
+The project consisted of three main stages:
+
+### Design Process
+
+**1. Heuristic Evaluation and User Analysis**
+
+- Evaluated the original platform using Nielsen's usability heuristics.
+- Identified usability issues, assessed their severity, and proposed improvements.
+- Identified the main user groups: parents/guardians and childcare professionals.
+- Developed user personas and performed hierarchical task analysis.
+
+**2. UX/UI Design and Prototyping**
+
+- Created redesigned interface mockups and interactive prototypes using Figma.
+- Improved navigation, information organization, and user workflows.
+- Designed dedicated interfaces for parents/guardians and childcare professionals.
+
+**3. Front-End Development**
+
+- Implemented the redesigned interface as a multi-page web application using React and JavaScript.
+- Used Material UI for interface components and styling.
+- Integrated Firebase Authentication for user login and logout.
+- Used React Router for navigation between application pages.
+
+### Key Takeaways
+
+- **Usability Evaluation:** Applied Nielsen's heuristics to identify and assess interface usability problems.
+- **User-Centered Design:** Developed personas and analyzed user requirements and workflows.
+- **Prototyping:** Translated usability findings into interface designs using Figma.
+- **Front-End Development:** Built a multi-page application using React, reusable components, and React Router.
+- **UI Implementation:** Used Material UI and CSS to create consistent interface elements.
+- **Firebase Integration:** Integrated authentication functionality for user login and logout.
+
+### Built With
+
+- ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+- ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+- ![Material UI](https://img.shields.io/badge/Material--UI-007FFF?style=for-the-badge&logo=mui&logoColor=white)
+- ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+- ![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
+- ![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- APPLICATION OVERVIEW -->
+## Application Overview
+
+The application provides dedicated interfaces for the two main user groups, covering the different stages of registration, professional search, and childcare collaboration.
+
+### Parent / Guardian Pages
+
+- Landing Page
+- Registration and Login
+- Guardian Profile
+- Guardian Instructions
+- Guardian Specifications
+- Guardian FAQ
+- Professional Search
+- Search Results
+- Professional Profile Preview
+
+### Childcare Professional Pages
+
+- Registration and Login
+- Professional Profile
+- Professional Instructions
+- Professional Specifications
+- Professional FAQ
+- Basic and Additional Information Forms
+- Terms Acceptance
+- Professional Advertisement
+
+### Shared Pages and Features
+
+- Announcements
+- Contact
+- Conversations and Open Chat
+- Contracts and Contract Signatures
+- Payments and Open Payments
+- Reviews
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- PROJECT STRUCTURE -->
+## Project Structure
+
+The project follows a component-based React architecture.
+
+```text
+src/
+├── component/
+│   ├── AdProfessional/
+│   ├── Announcements/
+│   ├── BasicInfoGuardian/
+│   ├── BasicInfoProfessional/
+│   ├── Chats/
+│   ├── Contact/
+│   ├── ContractSignatures/
+│   ├── Contracts/
+│   ├── FAQ_Guardian/
+│   ├── FAQ_Proffessional/
+│   ├── GuardianInstructions/
+│   ├── GuardianSpecifications/
+│   ├── Header/
+│   ├── LandingPage/
+│   ├── Login/
+│   ├── OpenChat/
+│   ├── OpenPayments/
+│   ├── OtherInfoProfessional/
+│   ├── Payments/
+│   ├── ProfessionalInstructions/
+│   ├── ProfessionalSpecifications/
+│   ├── ProfileGuardian/
+│   ├── ProfileProfessional/
+│   ├── Register/
+│   ├── Reviews/
+│   ├── SearchProfessional/
+│   ├── SearchProfessionalPreview/
+│   ├── SearchResults/
+│   └── TermsAcceptanceProfessional/
+├── config/
+│   └── firebase.js
+├── App.js
+├── App.css
+├── index.js
+└── index.css
+```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- GETTING STARTED -->
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/)
+- npm
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/VasilisKafritsas/ntantades-platform-redesign.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd ntantades-platform-redesign
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   npm start
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+**Note:** Firebase configuration is located in `src/config/firebase.js`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- IMPLEMENTATION SCOPE -->
+## Implementation Scope
+
+The project primarily focuses on the **UX/UI design and front-end implementation** of the redesigned platform.
+
+The application includes the main page layouts, navigation, forms, and interface components for parents/guardians and childcare professionals.
+
+The implemented functionality includes:
+
+- User login and logout through Firebase Authentication.
+- Navigation between pages using React Router.
+- Interactive interface elements across various sections.
+
+Other workflows, such as professional search, registration management, messaging, contracts, payments, and reviews, are represented through their respective front-end interfaces but are not fully connected to backend functionality.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- AUTHORS -->
+## Authors
+
+Developed as a group project by students of the Department of Informatics and Telecommunications, National and Kapodistrian University of Athens (NKUA).
+
+- **Βασίλης Καφρίτσας**
+- **Έλλη Κόκκαλη**
+- **Μυρτώ Τσάκωνα**
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- ACKNOWLEDGMENTS -->
+## Acknowledgments
+
+- Human-Computer Interaction course, Department of Informatics and Telecommunications, NKUA, 2024–2025.
+- [Νταντάδες της Γειτονιάς](https://ntantades.gov.gr/) — Original government platform used as the basis for the redesign.
+- [sample-firebase](https://github.com/kostantinostheo/sample-firebase) — Repository used as a starting point for the Firebase implementation.
+- [Best-README-Template](https://github.com/othneildrew/Best-README-Template) — Inspiration for the README structure.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- CONTACT -->
+## Contact
+
+**Vasilis Kafritsas**
+
+- GitHub: [@VasilisKafritsas](https://github.com/VasilisKafritsas)
+- Email: [vasiliskafri@gmail.com](mailto:vasiliskafri@gmail.com)
+
+Project Link: [ntantades-platform-redesign](https://github.com/VasilisKafritsas/ntantades-platform-redesign)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- LICENSE -->
+## License
+
+This project was developed for academic purposes as part of a university group assignment.
+
+No open-source license has currently been specified.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
