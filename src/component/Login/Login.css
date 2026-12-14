@@ -26,6 +26,9 @@
     padding: 20px;
 }
 .buttonLogin{
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background-color: #0053c0;
     width: 200px;
     border: none;
