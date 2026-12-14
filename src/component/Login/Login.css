@@ -1,7 +1,6 @@
 .login{
     display: flex;
     justify-content: center;
-    background-color: rgb(255, 255, 255);
     margin-left: auto;
     margin-right: auto;
 }
@@ -9,7 +8,7 @@
     margin: 0px;
     margin-bottom: 20px;
 }
-.login-container{
+.App .login-container{
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -25,6 +24,15 @@
     margin-top: 50px;
     padding: 20px;
 }
+
+.App .login-container .MuiFormControl-root {
+    background-color: transparent;
+}
+
+.App .login-container .MuiInputBase-root {
+    background-color: #fff;
+}
+
 .buttonLogin{
     display: flex;
     align-items: center;
