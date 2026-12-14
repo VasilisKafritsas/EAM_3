@@ -192,6 +192,8 @@ ntantades-platform-redesign/
 
 **Note:** Firebase configuration is located in `src/config/firebase.js`.
 
+**Demo account access:** Login credentials are not stored in this repository. Request any test-account access details privately from the project maintainers.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 <!-- IMPLEMENTATION SCOPE -->

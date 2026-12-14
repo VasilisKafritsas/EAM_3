@@ -60,15 +60,19 @@ export default function Login() {
                         <TextField id="outlined-basic"
                         label="Χρήστης"
                         variant="outlined"
+                        type="email"
+                        autoComplete="username"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
                         color='black'
                         sx={{ '& > :not(style)': { width: 'fit-content', marginTop: '10px' } }}
                         />
-                        <TextField id="outlined-basic"
+                        <TextField id="password"
                         label="Κωδικός"
                         variant="outlined"
+                        type="password"
+                        autoComplete="current-password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
@@ -76,7 +80,7 @@ export default function Login() {
                         sx={{ '& > :not(style)': { width: 'fit-content', marginTop: '20px' } }}
                         />
                         <div style={{display: 'flex', flexDirection: 'row', gap: '30px'}}>
-                            <button className='buttonCancel' onClick={handleClickCancel}>
+                            <button type="button" className='buttonCancel' onClick={handleClickCancel}>
                                 {'Ακύρωση'}
                             </button>
                             <button type="submit" disabled={loading} className='buttonLogin'>

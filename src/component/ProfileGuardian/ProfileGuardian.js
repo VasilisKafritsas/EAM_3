@@ -254,25 +254,7 @@ export default function ProfileGuardian() {
                         >
                             Αξιολογήσεις
                     </button>
-                </div>  
-
-                <button
-                    className="backbutton"
-                    style={{
-                        width: '200px',
-                        height: '50px',
-                        borderRadius: '8px',
-                        color: 'white',
-                        fontSize: '20px',
-                        boxShadow: '2px 2px 5px rgba(0, 0, 0, 0.5)',
-                        cursor: 'pointer',
-                        marginTop: '20px',
-                        marginLeft: 'auto',
-                        marginRight: '20px',}}
-                    onClick={handleLogout}
-                >
-                    Αποσύνδεση
-                </button>         
+                </div>    
 
                 {/* {email ? <p>Your email: {email}</p> : <p>No user logged in</p>} */}
                 {/* <button onClick={handleLogout}>Αποσύνδεση</button> */}
