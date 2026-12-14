@@ -144,7 +144,7 @@ ntantades-platform-redesign/
 ├── functions/               # Firebase Cloud Functions
 ├── dataconnect/             # Firebase Data Connect configuration and schema
 ├── dataconnect-generated/   # Generated Data Connect connector
-├── eam_3/                   # Firebase Hosting files
+├── firebase-hosting/        # Firebase Hosting files
 ├── .github/                 # GitHub Actions workflows
 ├── firebase.json            # Firebase Hosting configuration
 ├── firestore.rules          # Firestore security rules

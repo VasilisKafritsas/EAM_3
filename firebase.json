@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "eam_3",
+    "public": "firebase-hosting",
     "ignore": [
       "firebase.json",
       "**/.*",
