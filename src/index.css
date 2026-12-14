@@ -5,6 +5,23 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-image: url('./component/LandingPage/11798742_4847466.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
+select,
+textarea,
+.MuiInputBase-root {
+  background-color: #fff;
+}
+
+.App form,
+.App .MuiFormControl-root {
+  background-color: #fff;
 }
 
 code {

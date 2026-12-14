@@ -18,6 +18,7 @@
     <li>
       <a href="#about-the-project">About The Project</a>
       <ul>
+        <li><a href="#screenshots">Screenshots</a></li>
         <li><a href="#design-process">Design Process</a></li>
         <li><a href="#key-takeaways">Key Takeaways</a></li>
         <li><a href="#built-with">Built With</a></li>
@@ -43,9 +44,39 @@ The project focuses on redesigning the Greek government platform [Νταντάδ
 
 The objective was to improve the original platform's usability, navigation, and overall user experience by identifying usability issues and designing a more accessible, user-oriented interface.
 
-The project consisted of three main stages:
+<!-- SCREENSHOTS -->
+## Screenshots
+
+The following screenshots showcase the redesigned platform's main interfaces for parents/guardians and childcare professionals.
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="screenshots/landing-page.png" alt="Landing Page" width="100%">
+      <p align="center"><strong>Landing Page</strong></p>
+    </td>
+    <td width="50%">
+      <img src="screenshots/professional-search.png" alt="Professional Search" width="100%">
+      <p align="center"><strong>Professional Search</strong></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="screenshots/user-profile.png" alt="User Profile" width="100%">
+      <p align="center"><strong>User Profile</strong></p>
+    </td>
+    <td width="50%">
+      <img src="screenshots/messages.png" alt="Messages" width="100%">
+      <p align="center"><strong>Messages</strong></p>
+    </td>
+  </tr>
+</table>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ### Design Process
+
+The project consisted of three main stages:
 
 **1. Heuristic Evaluation and User Analysis**
 

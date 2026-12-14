@@ -14,6 +14,20 @@
     border-radius: 8px;
 }
 
+.selectmenu .MuiInputBase-root {
+    background-color: transparent;
+}
+
+.selectmenu .MuiFormControl-root {
+    background-color: transparent;
+}
+
+.selectmenu .MuiOutlinedInput-notchedOutline,
+.selectmenu .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline,
+.selectmenu .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border: 0;
+}
+
 .headerbutton {
     height: 50px;
     min-width: 110px;
